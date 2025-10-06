@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage{
 
-    private final By loginButton = By.xpath("//a[contains(text(), 'dfdsfs / Login')]");
+    private final By loginButton = By.xpath("//a[contains(text(), 'Signup / Login')]");
     private final By logoutButton = By.xpath("//a[contains(text(), 'Logout')]");
     private final By loggedInUserTitle = By.xpath("//a[contains(text(), 'Logged in as')]");
     private final By deleteButton = By.xpath("//a[contains(text(), 'Delete')]");
