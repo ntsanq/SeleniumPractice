@@ -1,0 +1,28 @@
+package enrich_exercises.utils;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import enrich_exercises.models.User;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+public class TestDataLoader {
+    private static final ObjectMapper objectMapper = new ObjectMapper();
+
+    public static User loadSingleUser(String fileName) {
+        try (InputStream inputStream = TestDataLoader.class
+                .getClassLoader()
+                .getResourceAsStream("testdata/" + fileName)) {
+
+            if (inputStream == null) {
+                throw new RuntimeException("❌ Test data file not found in resources: " + fileName);
+            }
+
+            return objectMapper.readValue(inputStream, User.class);
+
+        } catch (IOException e) {
+            throw new RuntimeException("❌ Failed to parse test data from " + fileName, e);
+        }
+    }
+
+}

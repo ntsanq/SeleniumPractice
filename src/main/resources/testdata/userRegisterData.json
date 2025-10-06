@@ -1,0 +1,13 @@
+{
+  "name": "Sang Nguyen",
+  "email": "sang@gmail.com",
+  "password": "123123",
+  "firstName": "Sang",
+  "lastName": "Nguyen",
+  "address": "Quan 9, HCM",
+  "country": "Singapore",
+  "city": "HCM",
+  "state": "Quan 9",
+  "zipCode": "111111",
+  "phoneNumber": "0999222222"
+}
