@@ -21,7 +21,7 @@ public class TestDataLoader {
                 throw new RuntimeException("❌ Test data file not found in resources: " + fileName);
             }
 
-            return objectMapper.readValue(inputStream, new TypeReference<>() {
+            return objectMapper.readValue(inputStream, new TypeReference<List<User>>() {
             });
         } catch (IOException e) {
             throw new RuntimeException("❌ Failed to parse test data from " + fileName, e);
@@ -29,18 +29,19 @@ public class TestDataLoader {
     }
 
 
-    public static Map<String, String> loadLoginData(String fileName) {
+    public static List<Map<String, String>> loadLoginUsers(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
 
             if (inputStream == null) {
-                throw new RuntimeException("❌ Login data file not found in resources: " + fileName);
+                throw new RuntimeException("❌ Login users file not found: " + fileName);
             }
 
-            return objectMapper.readValue(inputStream, new TypeReference<>() {});
+            return objectMapper.readValue(inputStream, new TypeReference<List<Map<String, String>>>() {});
         } catch (IOException e) {
-            throw new RuntimeException("❌ Failed to parse login data from " + fileName, e);
+            throw new RuntimeException("❌ Failed to parse login users from " + fileName, e);
         }
     }
+
 }

@@ -30,11 +30,11 @@ public class UserRegisterTest extends BaseTest {
         AccountCreatedPage accountCreatedPage = new AccountCreatedPage(driver);
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
-//        3. Verify that home page is visible successfully
+        // 3. Verify that home page is visible successfully
         assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
         homePage.clickLoginButton();
 
-//        5. Verify 'New User Signup!' is visible
+        // 5. Verify 'New User Signup!' is visible
         assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");
 
         loginPage.submitRegisterInfo(userFullName, user.email);
@@ -45,7 +45,7 @@ public class UserRegisterTest extends BaseTest {
             logger.warn("Duplicated email.. added it with timestamp: {}", newEmail);
         }
 
-//        8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
+        // 8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
         assertTrue(signUpPage.isFormLabelDisplayed(), "Failed to verify information form label");
 
         signUpPage.submitAllAccountInfo(
@@ -72,15 +72,15 @@ public class UserRegisterTest extends BaseTest {
                 user.firstName, user.lastName, user.email, user.country, user.city, user.state, user.zipCode, user.phoneNumber
         );
 
-//        14. Verify that 'ACCOUNT CREATED!' is visible
+        // 14. Verify that 'ACCOUNT CREATED!' is visible
         assertTrue(accountCreatedPage.isAccountCreatedMessageDisplayed(), "Failed: Account not created.");
         accountCreatedPage.clickContinue();
 
-//        16. Verify that 'Logged in as username' is visible
+        // 16. Verify that 'Logged in as username' is visible
         assertTrue(homePage.isLoggedIn(), "Failed: User not logged in.");
-        homePage.clickDeleteButton();
 
-//        18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
+        homePage.clickDeleteButton();
+        // 18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
         assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
         deleteAccountPage.clickContinueButton();
 

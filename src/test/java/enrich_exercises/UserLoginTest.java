@@ -8,6 +8,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,29 +20,80 @@ public class UserLoginTest extends BaseTest {
     @Test
     public void loginWithCorrectInfo() {
         driver.get("https://automationexercise.com/");
-        Map<String, String> loginData = TestDataLoader.loadLoginData("userLoginData.json");
-        String email = loginData.get("email");
-        String password = loginData.get("password");
+        List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        Map<String, String> user1 = users.getFirst(); // first user for this test
+
+        String email = user1.get("email");
+        String password = user1.get("password");
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
-
-//        3. Verify that home page is visible successfully
+        // 3. Verify that home page is visible successfully
         assertEquals("Automation Exercise", driver.getTitle());
         homePage.clickLoginButton();
 
-//        5. Verify 'Login to your account' is visible
+        // 5. Verify 'Login to your account' is visible
         assertTrue(loginPage.hasLoginLabelDisplayed(), "Login label not found!");
         loginPage.submitLoginInfo(email, password);
         assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password");
 
         homePage.clickDeleteButton();
-
-//        10. Verify that 'ACCOUNT DELETED!' is visible
+        // 10. Verify that 'ACCOUNT DELETED!' is visible
         assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
 
         logger.info("Logged in with correct info!");
     }
+
+
+    @Test
+    public void loginWithIncorrectInfo() {
+        driver.get("https://automationexercise.com/");
+        String email = "something@gmail.com";
+        String password = "somepassword";
+
+        HomePage homePage = new HomePage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+
+        // 3. Verify that home page is visible successfully
+        assertEquals("Automation Exercise", driver.getTitle());
+        homePage.clickLoginButton();
+
+        // 5. Verify 'Login to your account' is visible
+        assertTrue(loginPage.hasLoginLabelDisplayed(), "Login label not found!");
+        loginPage.submitLoginInfo(email, password);
+        // 8. Verify error 'Your email or password is incorrect!' is visible
+        assertTrue(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password");
+    }
+
+    @Test
+    public void logoutAfterSuccessLogging() {
+        driver.get("https://automationexercise.com/");
+        List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        Map<String, String> user1 = users.get(1);
+
+        String email = user1.get("email");
+        String password = user1.get("password");
+
+        HomePage homePage = new HomePage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+
+        // 3. Verify that home page is visible successfully
+        assertEquals("Automation Exercise", driver.getTitle());
+        homePage.clickLoginButton();
+
+        // 5. Verify 'Login to your account' is visible
+        assertTrue(loginPage.hasLoginLabelDisplayed(), "Login label not found!");
+        loginPage.submitLoginInfo(email, password);
+        assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password on " + email);
+
+        // 8. Verify that 'Logged in as username' is visible
+        homePage.isLoggedIn();
+        homePage.clickLogoutButton();
+
+        assertEquals("Automation Exercise - Signup / Login", driver.getTitle(), "Failed to verify homepage title");
+        logger.info("Logged out after success logging!");
+    }
+
 }

@@ -22,6 +22,10 @@ public class HomePage extends BasePage{
         click(deleteButton);
     }
 
+    public void clickLogoutButton() {
+        click(logoutButton);
+    }
+
     public boolean isLoggedIn() {
         return isDisplayed(logoutButton) && isDisplayed(loggedInUserTitle);
     }
