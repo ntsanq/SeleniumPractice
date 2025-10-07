@@ -39,7 +39,7 @@ public class UserRegisterTest extends BaseTest {
 
         loginPage.submitRegisterInfo(userFullName, user.email);
 
-        if (loginPage.isRegisterErrorDisplayed()) {
+        if (loginPage.isExistingEmailErrorDisplayed()) {
             var newEmail = "sang" + System.currentTimeMillis() + "@gmail.com";
             loginPage.submitRegisterInfo(userFullName, newEmail);
             logger.warn("Duplicated email.. added it with timestamp: {}", newEmail);
@@ -85,7 +85,33 @@ public class UserRegisterTest extends BaseTest {
         deleteAccountPage.clickContinueButton();
 
         assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
-        logger.info("Account created and deleted successfully!");
+        logger.info("Account registered and deleted successfully!");
+    }
+
+    @Test
+    public void registerUserWithExistingEmail() {
+        String homePageTitle = "Automation Exercise";
+
+        driver.get("https://automationexercise.com/");
+        List<User> users = TestDataLoader.loadUsers("userRegisterData.json");
+        User user = users.get(1);
+        String userFullName = user.firstName + " " + user.lastName;
+
+        HomePage homePage = new HomePage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+        SignUpPage signUpPage = new SignUpPage(driver);
+        AccountCreatedPage accountCreatedPage = new AccountCreatedPage(driver);
+        DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
+
+        // 3. Verify that home page is visible successfully
+        assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
+        homePage.clickLoginButton();
+
+        // 5. Verify 'New User Signup!' is visible
+        assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");
+        loginPage.submitRegisterInfo(userFullName, user.email);
+        assertTrue(loginPage.isExistingEmailErrorDisplayed());
+        logger.info("Successfully test existing email registering!");
     }
 }
 

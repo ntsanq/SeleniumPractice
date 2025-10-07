@@ -15,7 +15,7 @@ public class LoginPage extends BasePage {
     private final By registerEmailInput = By.xpath("//div[@class='signup-form']//input[@name='email']");
     private final By registerNameInput = By.xpath("//div[@class='signup-form']//input[@name='name']");
     private final By registerSubmitButton = By.xpath("//div[@class='signup-form']//button[@type='submit']");
-    private final By registerError = By.xpath("//form[@action='/signup']//p[contains(text(), 'Email Address already exist')]");
+    private final By existingEmailError = By.xpath("//form[@action='/signup']//p[contains(text(), 'Email Address already exist')]");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -33,8 +33,8 @@ public class LoginPage extends BasePage {
         click(loginSubmitButton);
     }
 
-    public boolean isRegisterErrorDisplayed() {
-        return isDisplayed(registerError);
+    public boolean isExistingEmailErrorDisplayed() {
+        return isDisplayed(existingEmailError);
     }
 
     public boolean isLoginErrorDisplayed() {

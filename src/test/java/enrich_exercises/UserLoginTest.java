@@ -43,7 +43,7 @@ public class UserLoginTest extends BaseTest {
         // 10. Verify that 'ACCOUNT DELETED!' is visible
         assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
 
-        logger.info("Logged in with correct info!");
+        logger.info("Successfully test Logged in with correct info!");
     }
 
 
@@ -65,6 +65,8 @@ public class UserLoginTest extends BaseTest {
         loginPage.submitLoginInfo(email, password);
         // 8. Verify error 'Your email or password is incorrect!' is visible
         assertTrue(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password");
+
+        logger.info("Successfully test Logged in with incorrect info!");
     }
 
     @Test
@@ -93,7 +95,7 @@ public class UserLoginTest extends BaseTest {
         homePage.clickLogoutButton();
 
         assertEquals("Automation Exercise - Signup / Login", driver.getTitle(), "Failed to verify homepage title");
-        logger.info("Logged out after success logging!");
+        logger.info("Successfully test Logged out after success logging!");
     }
 
 }
