@@ -181,22 +181,14 @@ public class SignUpPage extends BasePage {
 
         // --- Optional fields ---
         if (company != null && !company.isEmpty()) {
-            type(By.name("company"), company);
+            setCompany(company);
         }
         if (address2 != null && !address2.isEmpty()) {
-            type(By.name("address2"), address2);
+            setAddress2(address2);
         }
 
         // --- Date of birth ---
-        if (day != null && !day.isEmpty()) {
-            new Select(waitAndFind(By.id("days"))).selectByValue(day);
-        }
-        if (month != null && !month.isEmpty()) {
-            new Select(waitAndFind(By.id("months"))).selectByValue(month);
-        }
-        if (year != null && !year.isEmpty()) {
-            new Select(waitAndFind(By.id("years"))).selectByValue(year);
-        }
+        setDateOfBirth(day,month,year);
 
         // --- Checkboxes ---
         WebElement newsletter = waitAndFind(newsletterCheckbox);
