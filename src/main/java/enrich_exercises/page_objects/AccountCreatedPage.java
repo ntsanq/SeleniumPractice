@@ -5,15 +5,15 @@ import org.openqa.selenium.WebDriver;
 
 public class AccountCreatedPage extends BasePage {
 
-    private final By createdAnnouncementHeader = By.cssSelector("h2[data-qa='account-created']");
+    private final By accountCreatedMessage = By.cssSelector("h2[data-qa='account-created']");
     private final By continueButton = By.cssSelector("a[data-qa='continue-button']");
 
     public AccountCreatedPage(WebDriver driver) {
         super(driver);
     }
 
-    public boolean isSuccessfullyCreated() {
-        return isDisplayed(createdAnnouncementHeader);
+    public boolean isAccountCreatedMessageDisplayed() {
+        return isDisplayed(accountCreatedMessage);
     }
 
     public void clickContinue() {

@@ -12,7 +12,7 @@ public class DeleteAccountPage extends BasePage {
         super(driver);
     }
 
-    public boolean isSuccessfullyDeleted() {
+    public boolean isSuccessMessageDisplayed() {
         return isDisplayed(successMessage);
     }
 

@@ -1,13 +1,34 @@
-{
-  "name": "Sang Nguyen",
-  "email": "sang@gmail.com",
-  "password": "123123",
-  "firstName": "Sang",
-  "lastName": "Nguyen",
-  "address": "Quan 9, HCM",
-  "country": "Singapore",
-  "city": "HCM",
-  "state": "Quan 9",
-  "zipCode": "111111",
-  "phoneNumber": "0999222222"
-}
+[
+  {
+    "email": "sang@gmail.com",
+    "password": "123123",
+    "firstName": "Sang",
+    "lastName": "Nguyen",
+    "address1": "Quan 9, HCM",
+    "country": "Singapore",
+    "city": "HCM",
+    "state": "Quan 9",
+    "zipCode": "111111",
+    "phoneNumber": "0999222222"
+  },
+  {
+    "title": "",
+    "email": "john@gmail.com",
+    "password": "P@ssword123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "company": "OpenAI",
+    "address1": "123 Main Street",
+    "address2": "",
+    "country": "United States",
+    "state": "California",
+    "city": "San Francisco",
+    "zipCode": "94107",
+    "phoneNumber": "1234567890",
+    "day": "",
+    "month": "",
+    "year": "",
+    "subscribeNewsletter": true,
+    "receiveOffers": true
+  }
+]
