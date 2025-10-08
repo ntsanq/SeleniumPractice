@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Sang",
+    "email": "sang@gmail.com",
+    "subject": "Some subject",
+    "message": "This is a message",
+    "filePath": "src/main/resources/attachment/submitFile.txt"
+  }
+]

@@ -16,7 +16,7 @@ public class UserRegisterTest extends BaseTest {
     private static final Logger logger = LogManager.getLogger(UserRegisterTest.class);
 
     @Test
-    public void registerAndThenDelete() {
+    public void testRegisterAndThenDelete() {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");
@@ -89,7 +89,7 @@ public class UserRegisterTest extends BaseTest {
     }
 
     @Test
-    public void registerUserWithExistingEmail() {
+    public void testRegisterUserWithExistingEmail() {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");

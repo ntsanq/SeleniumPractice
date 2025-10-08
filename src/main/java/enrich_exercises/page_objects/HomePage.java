@@ -9,6 +9,7 @@ public class HomePage extends BasePage{
     private final By logoutButton = By.xpath("//a[contains(text(), 'Logout')]");
     private final By loggedInUserTitle = By.xpath("//a[contains(text(), 'Logged in as')]");
     private final By deleteButton = By.xpath("//a[contains(text(), 'Delete')]");
+    private final By contactUsButton = By.xpath("//a[contains(text(), 'Contact us')]");
 
     public HomePage (WebDriver driver) {
         super(driver);
@@ -24,6 +25,10 @@ public class HomePage extends BasePage{
 
     public void clickLogoutButton() {
         click(logoutButton);
+    }
+
+    public void clickContactUsButton() {
+        click(contactUsButton);
     }
 
     public boolean isLoggedIn() {

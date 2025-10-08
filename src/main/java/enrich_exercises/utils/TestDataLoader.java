@@ -44,4 +44,20 @@ public class TestDataLoader {
         }
     }
 
+    public static List<Map<String, String>> loadContactFormData(String fileName) {
+        try (InputStream inputStream = TestDataLoader.class
+                .getClassLoader()
+                .getResourceAsStream("testdata/" + fileName)) {
+
+            if (inputStream == null) {
+                throw new RuntimeException("❌ Test data file not found in resources: " + fileName);
+            }
+
+            return objectMapper.readValue(inputStream, new TypeReference<List<Map<String, String>>>() {});
+
+        } catch (IOException e) {
+            throw new RuntimeException("❌ Failed to parse test data from " + fileName, e);
+        }
+    }
+
 }

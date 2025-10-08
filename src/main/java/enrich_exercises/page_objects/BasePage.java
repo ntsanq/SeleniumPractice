@@ -1,8 +1,6 @@
 package enrich_exercises.page_objects;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -37,5 +35,46 @@ public class BasePage {
         } catch (Exception e) {
             return false;
         }
+    }
+
+
+    public boolean isAlertPresent() {
+        try {
+            wait.withTimeout(Duration.ofSeconds(3))
+                    .until(ExpectedConditions.alertIsPresent());
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    public String getAlertText() {
+        try {
+            Alert alert = driver.switchTo().alert();
+            return alert.getText();
+        } catch (NoAlertPresentException e) {
+            return null;
+        }
+    }
+
+    public void acceptAlert() {
+        try {
+            Alert alert = driver.switchTo().alert();
+            alert.accept();
+        } catch (NoAlertPresentException ignored) {}
+    }
+
+    public void dismissAlert() {
+        try {
+            Alert alert = driver.switchTo().alert();
+            alert.dismiss();
+        } catch (NoAlertPresentException ignored) {}
+    }
+
+    public void sendKeysToAlert(String text) {
+        try {
+            Alert alert = driver.switchTo().alert();
+            alert.sendKeys(text);
+        } catch (NoAlertPresentException ignored) {}
     }
 }

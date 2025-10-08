@@ -18,7 +18,7 @@ public class UserLoginTest extends BaseTest {
     private static final Logger logger = LogManager.getLogger(UserLoginTest.class);
 
     @Test
-    public void loginWithCorrectInfo() {
+    public void testLoginWithCorrectInfo() {
         driver.get("https://automationexercise.com/");
         List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
         Map<String, String> user1 = users.getFirst(); // first user for this test
@@ -48,7 +48,7 @@ public class UserLoginTest extends BaseTest {
 
 
     @Test
-    public void loginWithIncorrectInfo() {
+    public void testLoginWithIncorrectInfo() {
         driver.get("https://automationexercise.com/");
         String email = "something@gmail.com";
         String password = "somepassword";
@@ -70,7 +70,7 @@ public class UserLoginTest extends BaseTest {
     }
 
     @Test
-    public void logoutAfterSuccessLogging() {
+    public void testLogoutAfterSuccessLogging() {
         driver.get("https://automationexercise.com/");
         List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
         Map<String, String> user1 = users.get(1);
