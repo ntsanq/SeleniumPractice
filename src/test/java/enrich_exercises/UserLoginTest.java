@@ -1,5 +1,6 @@
 package enrich_exercises;
 
+import enrich_exercises.models.UserLoginData;
 import enrich_exercises.page_objects.DeleteAccountPage;
 import enrich_exercises.page_objects.HomePage;
 import enrich_exercises.page_objects.LoginPage;
@@ -9,7 +10,6 @@ import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,11 +20,11 @@ public class UserLoginTest extends BaseTest {
     @Test
     public void testLoginWithCorrectInfo() {
         driver.get("https://automationexercise.com/");
-        List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
-        Map<String, String> user1 = users.getFirst(); // first user for this test
+        List<UserLoginData> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        UserLoginData user1 = users.getFirst(); // first user for this test
 
-        String email = user1.get("email");
-        String password = user1.get("password");
+        String email = user1.email;
+        String password = user1.password;
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -72,11 +72,11 @@ public class UserLoginTest extends BaseTest {
     @Test
     public void testLogoutAfterSuccessLogging() {
         driver.get("https://automationexercise.com/");
-        List<Map<String, String>> users = TestDataLoader.loadLoginUsers("userLoginData.json");
-        Map<String, String> user1 = users.get(1);
+        List<UserLoginData> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        UserLoginData user1 = users.get(1);
 
-        String email = user1.get("email");
-        String password = user1.get("password");
+        String email = user1.email;
+        String password = user1.password;
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);

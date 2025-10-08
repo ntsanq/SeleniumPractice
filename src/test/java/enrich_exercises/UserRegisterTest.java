@@ -1,6 +1,6 @@
 package enrich_exercises;
 
-import enrich_exercises.models.User;
+import enrich_exercises.models.UserRegisterData;
 import enrich_exercises.page_objects.*;
 import enrich_exercises.utils.TestDataLoader;
 import org.apache.logging.log4j.LogManager;
@@ -20,8 +20,8 @@ public class UserRegisterTest extends BaseTest {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");
-        List<User> users = TestDataLoader.loadUsers("userRegisterData.json");
-        User user = users.get(1);
+        List<UserRegisterData> users = TestDataLoader.loadUsers("userRegisterData.json");
+        UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
 
         HomePage homePage = new HomePage(driver);
@@ -67,10 +67,6 @@ public class UserRegisterTest extends BaseTest {
                 user.subscribeNewsletter,
                 user.receiveOffers
         );
-        logger.info(
-                "Submitting sign-up info: [First Name: {}, Last Name: {}, Email: {}, Country: {}, City: {}, State: {}, Zip: {}, Phone: {}]",
-                user.firstName, user.lastName, user.email, user.country, user.city, user.state, user.zipCode, user.phoneNumber
-        );
 
         // 14. Verify that 'ACCOUNT CREATED!' is visible
         assertTrue(accountCreatedPage.isAccountCreatedMessageDisplayed(), "Failed: Account not created.");
@@ -85,6 +81,7 @@ public class UserRegisterTest extends BaseTest {
         deleteAccountPage.clickContinueButton();
 
         assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
+
         logger.info("Account registered and deleted successfully!");
     }
 
@@ -93,8 +90,8 @@ public class UserRegisterTest extends BaseTest {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");
-        List<User> users = TestDataLoader.loadUsers("userRegisterData.json");
-        User user = users.get(1);
+        List<UserRegisterData> users = TestDataLoader.loadUsers("userRegisterData.json");
+        UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
 
         HomePage homePage = new HomePage(driver);

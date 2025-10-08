@@ -1,6 +1,6 @@
 package enrich_exercises.models;
 
-public class User {
+public class UserRegisterData {
     public String email;
     public String title;
     public String password;

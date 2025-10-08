@@ -2,17 +2,18 @@ package enrich_exercises.utils;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import enrich_exercises.models.User;
+import enrich_exercises.models.ContactUsData;
+import enrich_exercises.models.UserLoginData;
+import enrich_exercises.models.UserRegisterData;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.Map;
 
 public class TestDataLoader {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
-    public static List<User> loadUsers(String fileName) {
+    public static List<UserRegisterData> loadUsers(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
@@ -21,7 +22,7 @@ public class TestDataLoader {
                 throw new RuntimeException("❌ Test data file not found in resources: " + fileName);
             }
 
-            return objectMapper.readValue(inputStream, new TypeReference<List<User>>() {
+            return objectMapper.readValue(inputStream, new TypeReference<List<UserRegisterData>>() {
             });
         } catch (IOException e) {
             throw new RuntimeException("❌ Failed to parse test data from " + fileName, e);
@@ -29,7 +30,7 @@ public class TestDataLoader {
     }
 
 
-    public static List<Map<String, String>> loadLoginUsers(String fileName) {
+    public static List<UserLoginData> loadLoginUsers(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
@@ -38,13 +39,13 @@ public class TestDataLoader {
                 throw new RuntimeException("❌ Login users file not found: " + fileName);
             }
 
-            return objectMapper.readValue(inputStream, new TypeReference<List<Map<String, String>>>() {});
+            return objectMapper.readValue(inputStream, new TypeReference<List<UserLoginData>>() {});
         } catch (IOException e) {
             throw new RuntimeException("❌ Failed to parse login users from " + fileName, e);
         }
     }
 
-    public static List<Map<String, String>> loadContactFormData(String fileName) {
+    public static List<ContactUsData> loadContactFormData(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
@@ -53,7 +54,7 @@ public class TestDataLoader {
                 throw new RuntimeException("❌ Test data file not found in resources: " + fileName);
             }
 
-            return objectMapper.readValue(inputStream, new TypeReference<List<Map<String, String>>>() {});
+            return objectMapper.readValue(inputStream, new TypeReference<List<ContactUsData>>() {});
 
         } catch (IOException e) {
             throw new RuntimeException("❌ Failed to parse test data from " + fileName, e);
