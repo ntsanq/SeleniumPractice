@@ -20,7 +20,7 @@ public class UserRegisterTest extends BaseTest {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");
-        List<UserRegisterData> users = TestDataLoader.loadUsers("userRegisterData.json");
+        List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
 
@@ -90,7 +90,7 @@ public class UserRegisterTest extends BaseTest {
         String homePageTitle = "Automation Exercise";
 
         driver.get("https://automationexercise.com/");
-        List<UserRegisterData> users = TestDataLoader.loadUsers("userRegisterData.json");
+        List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
 

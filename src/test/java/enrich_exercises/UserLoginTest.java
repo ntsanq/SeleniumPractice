@@ -20,7 +20,7 @@ public class UserLoginTest extends BaseTest {
     @Test
     public void testLoginWithCorrectInfo() {
         driver.get("https://automationexercise.com/");
-        List<UserLoginData> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
         UserLoginData user1 = users.getFirst(); // first user for this test
 
         String email = user1.email;
@@ -72,7 +72,7 @@ public class UserLoginTest extends BaseTest {
     @Test
     public void testLogoutAfterSuccessLogging() {
         driver.get("https://automationexercise.com/");
-        List<UserLoginData> users = TestDataLoader.loadLoginUsers("userLoginData.json");
+        List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
         UserLoginData user1 = users.get(1);
 
         String email = user1.email;

@@ -13,7 +13,7 @@ import java.util.List;
 public class TestDataLoader {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
-    public static List<UserRegisterData> loadUsers(String fileName) {
+    public static List<UserRegisterData> loadUserRegistrationData(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
@@ -30,7 +30,7 @@ public class TestDataLoader {
     }
 
 
-    public static List<UserLoginData> loadLoginUsers(String fileName) {
+    public static List<UserLoginData> loadUserLoginData(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {
@@ -45,7 +45,7 @@ public class TestDataLoader {
         }
     }
 
-    public static List<ContactUsData> loadContactFormData(String fileName) {
+    public static List<ContactUsData> loadContactUsData(String fileName) {
         try (InputStream inputStream = TestDataLoader.class
                 .getClassLoader()
                 .getResourceAsStream("testdata/" + fileName)) {

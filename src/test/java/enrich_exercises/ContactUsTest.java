@@ -15,7 +15,7 @@ public class ContactUsTest extends BaseTest {
     @Test
     public void testAccessContactUsPage() {
         driver.get("https://automationexercise.com/");
-        List<ContactUsData> contactDatas = TestDataLoader.loadContactFormData("contactUsData.json");
+        List<ContactUsData> contactDatas = TestDataLoader.loadContactUsData("contactUsData.json");
         ContactUsData contactData = contactDatas.getFirst();
 
         HomePage homePage = new HomePage(driver);
@@ -34,6 +34,7 @@ public class ContactUsTest extends BaseTest {
         assertEquals("Press OK to proceed!", contactUsPage.getAlertText());
         contactUsPage.confirmSubmittingAlert();
         assertEquals("Automation Exercise - Contact Us", driver.getTitle());
+        assertTrue(contactUsPage.isSuccessMessageDisplayed());
         contactUsPage.clickBackHome();
         assertEquals("Automation Exercise", driver.getTitle());
     }
