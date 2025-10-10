@@ -15,23 +15,39 @@ public class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    protected WebElement waitAndFind(By locator) {
+    protected WebElement waitUntilVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
+    protected WebElement waitUntilClickable(By locator) {
+        return wait.until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
     protected void click(By locator) {
-        waitAndFind(locator).click();
+        try {
+            WebElement element = waitUntilClickable(locator);
+            scrollIntoView(element);
+            element.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement element = driver.findElement(locator);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
+    }
+
+    private void scrollIntoView(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
     }
 
     protected void type(By locator, String text) {
-        WebElement element = waitAndFind(locator);
+        WebElement element = waitUntilVisible(locator);
         element.clear();
         element.sendKeys(text);
     }
 
     protected boolean isDisplayed(By locator) {
         try {
-            return waitAndFind(locator).isDisplayed();
+            return waitUntilVisible(locator).isDisplayed();
         } catch (Exception e) {
             return false;
         }

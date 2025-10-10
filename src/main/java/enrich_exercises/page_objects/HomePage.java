@@ -11,6 +11,7 @@ public class HomePage extends BasePage {
     private final By deleteButton = By.xpath("//a[contains(text(), 'Delete')]");
     private final By contactUsLink = By.xpath("//a[contains(text(), 'Contact us')]");
     private final By testCasesLink = By.xpath("//a[contains(text(), 'Test Cases')]");
+    private final By allProductsLink = By.xpath("//a[contains(text(), 'Products')]");
 
     public HomePage (WebDriver driver) {
         super(driver);
@@ -34,6 +35,10 @@ public class HomePage extends BasePage {
 
     public void clickTestCasesLink() {
         click(testCasesLink);
+    }
+
+    public void clickAllProductsLink() {
+        click(allProductsLink);
     }
 
     public boolean isLoggedIn() {

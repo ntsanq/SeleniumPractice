@@ -79,7 +79,7 @@ public class SignUpPage extends BasePage {
     }
 
     public void setCountry(String country) {
-        WebElement element = waitAndFind(countrySelect);
+        WebElement element = waitUntilVisible(countrySelect);
         Select select = new Select(element);
         select.selectByVisibleText(country);
     }
@@ -102,19 +102,19 @@ public class SignUpPage extends BasePage {
 
     // --- Date of birth ---
     public void setDateOfBirth(String day, String month, String year) {
-        if (day != null && !day.isEmpty()) new Select(waitAndFind(daySelect)).selectByValue(day);
-        if (month != null && !month.isEmpty()) new Select(waitAndFind(monthSelect)).selectByValue(month);
-        if (year != null && !year.isEmpty()) new Select(waitAndFind(yearSelect)).selectByValue(year);
+        if (day != null && !day.isEmpty()) new Select(waitUntilVisible(daySelect)).selectByValue(day);
+        if (month != null && !month.isEmpty()) new Select(waitUntilVisible(monthSelect)).selectByValue(month);
+        if (year != null && !year.isEmpty()) new Select(waitUntilVisible(yearSelect)).selectByValue(year);
     }
 
     // --- Checkboxes ---
     public void setNewsletter(boolean subscribe) {
-        WebElement checkbox = waitAndFind(newsletterCheckbox);
+        WebElement checkbox = waitUntilVisible(newsletterCheckbox);
         if (checkbox.isSelected() != subscribe) checkbox.click();
     }
 
     public void setReceiveOffers(boolean receive) {
-        WebElement checkbox = waitAndFind(offersCheckbox);
+        WebElement checkbox = waitUntilVisible(offersCheckbox);
         if (checkbox.isSelected() != receive) checkbox.click();
     }
 
@@ -191,8 +191,8 @@ public class SignUpPage extends BasePage {
         setDateOfBirth(day,month,year);
 
         // --- Checkboxes ---
-        WebElement newsletter = waitAndFind(newsletterCheckbox);
-        WebElement offers = waitAndFind(offersCheckbox);
+        WebElement newsletter = waitUntilVisible(newsletterCheckbox);
+        WebElement offers = waitUntilVisible(offersCheckbox);
         if (subscribeNewsletter && !newsletter.isSelected()) newsletter.click();
         if (receiveOffers && !offers.isSelected()) offers.click();
 
