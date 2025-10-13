@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
 public class SignUpPage extends BasePage {
+    public static final String TITLE = "Automation Exercise - Signup";
 
     private final By maleGender = By.id("id_gender1");
     private final By femaleGender = By.id("id_gender2");

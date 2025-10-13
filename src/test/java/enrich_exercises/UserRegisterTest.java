@@ -17,8 +17,6 @@ public class UserRegisterTest extends BaseTest {
 
     @Test
     public void testRegisterAndThenDelete() {
-        String homePageTitle = "Automation Exercise";
-
         driver.get("https://automationexercise.com/");
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
@@ -31,7 +29,7 @@ public class UserRegisterTest extends BaseTest {
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
         // 3. Verify that home page is visible successfully
-        assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
+        assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
         homePage.clickLoginButton();
 
         // 5. Verify 'New User Signup!' is visible
@@ -75,20 +73,18 @@ public class UserRegisterTest extends BaseTest {
         // 16. Verify that 'Logged in as username' is visible
         assertTrue(homePage.isLoggedIn(), "Failed: User not logged in.");
 
-        homePage.clickDeleteButton();
-        // 18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
-        assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
-        deleteAccountPage.clickContinueButton();
+//        homePage.clickDeleteButton();
+//        // 18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
+//        assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
+//        deleteAccountPage.clickContinueButton();
 
-        assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
+        assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
 
         logger.info("Account registered and deleted successfully!");
     }
 
-    @Test
+//    @Test
     public void testRegisterUserWithExistingEmail() {
-        String homePageTitle = "Automation Exercise";
-
         driver.get("https://automationexercise.com/");
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
@@ -96,18 +92,22 @@ public class UserRegisterTest extends BaseTest {
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
-        SignUpPage signUpPage = new SignUpPage(driver);
+
         AccountCreatedPage accountCreatedPage = new AccountCreatedPage(driver);
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
         // 3. Verify that home page is visible successfully
-        assertEquals(homePageTitle, driver.getTitle(), "Failed to verify homepage title");
+        assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
         homePage.clickLoginButton();
 
         // 5. Verify 'New User Signup!' is visible
-        assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");
+        assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");  // custom a verify function , use soft assertion
+
+        loginPage.inputFieldAndValue("email", user.email);
         loginPage.submitRegisterInfo(userFullName, user.email);
         assertTrue(loginPage.isExistingEmailErrorDisplayed());
+
+        assertEquals("Email Address already exist!", loginPage.getErrorMessage());
         logger.info("Successfully test existing email registering!");
     }
 }

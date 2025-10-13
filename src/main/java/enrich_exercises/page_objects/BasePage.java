@@ -1,6 +1,7 @@
 package enrich_exercises.page_objects;
 
 import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -12,11 +13,16 @@ public class BasePage {
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        int defaultTimeout = 10;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(defaultTimeout));
     }
 
     protected WebElement waitUntilVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected java.util.List<WebElement> waitUntilAllVisible(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
     protected WebElement waitUntilClickable(By locator) {
@@ -29,14 +35,17 @@ public class BasePage {
             scrollIntoView(element);
             element.click();
         } catch (ElementClickInterceptedException e) {
-            WebElement element = driver.findElement(locator);
+            WebElement element = waitUntilVisible(locator);
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         }
     }
 
-    private void scrollIntoView(WebElement element) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+    protected void scrollIntoView(WebElement element) {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element)
+                .pause(Duration.ofMillis(200))
+                .perform();
     }
 
     protected void type(By locator, String text) {
@@ -77,20 +86,23 @@ public class BasePage {
         try {
             Alert alert = driver.switchTo().alert();
             alert.accept();
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 
     public void dismissAlert() {
         try {
             Alert alert = driver.switchTo().alert();
             alert.dismiss();
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 
     public void sendKeysToAlert(String text) {
         try {
             Alert alert = driver.switchTo().alert();
             alert.sendKeys(text);
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 }

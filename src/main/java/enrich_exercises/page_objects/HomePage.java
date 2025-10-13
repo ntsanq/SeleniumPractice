@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage {
+    public static final String TITLE = "Automation Exercise";
+    public static final String URL = "https://automationexercise.com/";
 
     private final By loginButton = By.xpath("//a[contains(text(), 'Signup / Login')]");
     private final By logoutButton = By.xpath("//a[contains(text(), 'Logout')]");
@@ -12,6 +14,11 @@ public class HomePage extends BasePage {
     private final By contactUsLink = By.xpath("//a[contains(text(), 'Contact us')]");
     private final By testCasesLink = By.xpath("//a[contains(text(), 'Test Cases')]");
     private final By allProductsLink = By.xpath("//a[contains(text(), 'Products')]");
+
+    // Footer
+    private final By subscriptionLabel = By.xpath("//h2[contains(text(), 'Subscription')]");
+    private final By footerEmailInput = By.id("susbscribe_email");
+    private final By subscribeButton = By.id("subscribe");
 
     public HomePage (WebDriver driver) {
         super(driver);
@@ -43,6 +50,22 @@ public class HomePage extends BasePage {
 
     public boolean isLoggedIn() {
         return isDisplayed(logoutButton) && isDisplayed(loggedInUserTitle);
+    }
+
+    public void scrollToFooterEmailInput() {
+        scrollIntoView(waitUntilVisible(footerEmailInput));
+    }
+
+    public void typeOnFooterEmailInput(String email) {
+        type(footerEmailInput, email);
+    }
+
+    public boolean isSubscriptionLabelDisplayed() {
+        return isDisplayed(subscriptionLabel);
+    }
+
+    public void clickSubscribeButton() {
+        click(subscribeButton);
     }
 
 }

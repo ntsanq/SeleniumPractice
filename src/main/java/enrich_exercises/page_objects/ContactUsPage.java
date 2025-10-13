@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import java.util.Objects;
 
 public class ContactUsPage extends BasePage {
+    public static final String TITLE = "Automation Exercise - Contact Us";
 
     private final By formLabel = By.xpath("//h2[contains(., 'Get In Touch')]");
     private final By nameInput = By.name("name");

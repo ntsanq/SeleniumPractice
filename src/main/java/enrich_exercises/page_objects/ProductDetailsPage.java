@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class ProductDetailsPage extends BasePage {
+    public static final String TITLE = "Automation Exercise - Product Details";
+
     private final By productName = By.xpath("//div[@class='product-information']/h2");
     private final By category = By.xpath("//div[@class='product-information']/p[contains(text(), 'Category')]");
     private final By price = By.xpath("//div[@class='product-information']/span/span");

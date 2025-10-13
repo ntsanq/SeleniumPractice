@@ -29,4 +29,7 @@ public class DriverFactory {
             driver = null;
         }
     }
+
+//    Todo: a class for Test registry list
+
 }

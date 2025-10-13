@@ -31,7 +31,7 @@ public class UserLoginTest extends BaseTest {
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
         // 3. Verify that home page is visible successfully
-        assertEquals("Automation Exercise", driver.getTitle());
+        assertEquals(HomePage.TITLE, driver.getTitle());
         homePage.clickLoginButton();
 
         // 5. Verify 'Login to your account' is visible
@@ -57,7 +57,7 @@ public class UserLoginTest extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
 
         // 3. Verify that home page is visible successfully
-        assertEquals("Automation Exercise", driver.getTitle());
+        assertEquals(HomePage.TITLE, driver.getTitle());
         homePage.clickLoginButton();
 
         // 5. Verify 'Login to your account' is visible
@@ -82,7 +82,7 @@ public class UserLoginTest extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
 
         // 3. Verify that home page is visible successfully
-        assertEquals("Automation Exercise", driver.getTitle());
+        assertEquals(HomePage.TITLE, driver.getTitle());
         homePage.clickLoginButton();
 
         // 5. Verify 'Login to your account' is visible
@@ -94,7 +94,7 @@ public class UserLoginTest extends BaseTest {
         homePage.isLoggedIn();
         homePage.clickLogoutButton();
 
-        assertEquals("Automation Exercise - Signup / Login", driver.getTitle(), "Failed to verify homepage title");
+        assertEquals(LoginPage.TITLE, driver.getTitle(), "Failed to verify homepage title");
         logger.info("Successfully test Logged out after success logging!");
     }
 

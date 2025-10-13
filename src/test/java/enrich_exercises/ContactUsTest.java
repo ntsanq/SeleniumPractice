@@ -37,10 +37,10 @@ public class ContactUsTest extends BaseTest {
         assertTrue(contactUsPage.isAlertPresent());
         assertEquals("Press OK to proceed!", contactUsPage.getAlertText());
         contactUsPage.confirmSubmittingAlert();
-        assertEquals("Automation Exercise - Contact Us", driver.getTitle());
+        assertEquals(ContactUsPage.TITLE, driver.getTitle());
         assertTrue(contactUsPage.isSuccessMessageDisplayed());
         contactUsPage.clickBackHome();
-        assertEquals("Automation Exercise", driver.getTitle());
+        assertEquals(HomePage.TITLE, driver.getTitle());
         logger.info("Succesfully test Contact Us page");
     }
 }

@@ -1,12 +1,16 @@
 package enrich_exercises;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import setup.DriverFactory;
+
+import java.lang.reflect.Method;
 
 public class BaseTest {
     protected static WebDriver driver;
+    protected final Logger logger = LoggerFactory.getLogger(getClass());
 
     @BeforeAll
     public static void setUp() {
@@ -16,5 +20,24 @@ public class BaseTest {
     @AfterAll
     public static void tearDown() {
         DriverFactory.quitDriver();
+    }
+
+    @BeforeEach
+    void logTestStart(TestInfo testInfo) {
+        String className = this.getClass().getSimpleName();
+        String methodName = testInfo.getTestMethod()
+                .map(Method::getName)
+                .orElse("UnknownMethod");
+        logger.info("===== Starting Test: {}.{} =====", className, methodName);
+    }
+
+    @AfterEach
+    void logTestEnd(TestInfo testInfo) {
+        String className = this.getClass().getSimpleName();
+        String methodName = testInfo.getTestMethod()
+                .map(Method::getName)
+                .orElse("UnknownMethod");
+
+        logger.info("===== Completed Test: {}.{} =====\n", className, methodName);
     }
 }
