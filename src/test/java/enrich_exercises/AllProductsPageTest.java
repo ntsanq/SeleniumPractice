@@ -3,10 +3,10 @@ package enrich_exercises;
 import enrich_exercises.page_objects.AllProductsPage;
 import enrich_exercises.page_objects.HomePage;
 import enrich_exercises.page_objects.ProductDetailsPage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 
@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AllProductsPageTest extends BaseTest {
-    private static final Logger logger = LoggerFactory.getLogger(AllProductsPageTest.class);
+    private static final Logger logger = LogManager.getLogger();
 
     @Test
     @DisplayName("Test Case 8: Verify All Products and Product Detail Page")

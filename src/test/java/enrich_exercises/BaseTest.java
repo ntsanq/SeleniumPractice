@@ -1,16 +1,16 @@
 package enrich_exercises;
 
+import org.apache.logging.log4j.LogManager;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.Logger;
 import setup.DriverFactory;
 
 import java.lang.reflect.Method;
 
 public class BaseTest {
     protected static WebDriver driver;
-    protected final Logger logger = LoggerFactory.getLogger(getClass());
+    private static final Logger logger = LogManager.getLogger();
 
     @BeforeAll
     public static void setUp() {

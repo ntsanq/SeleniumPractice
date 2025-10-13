@@ -1,79 +1,74 @@
 package enrich_exercises.page_objects;
 
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class LoginPage extends BasePage {
     public static final String TITLE = "Automation Exercise - Signup / Login";
 
-    private static final org.apache.logging.log4j.Logger logger = LogManager.getLogger(LoginPage.class);
+    private static final Logger logger = LogManager.getLogger();
 
-    private static final Logger log = LoggerFactory.getLogger(LoginPage.class);
-    private final By loginFormLabel = By.xpath("//div[@class='login-form']//h2[contains(text(), 'Login to your account')]");
-    private final By loginEmailInput = By.xpath("//div[@class='login-form']//input[@name='email']");
-    private final By loginPasswordInput = By.xpath("//div[@class='login-form']//input[@name='password']");
-    private final By loginSubmitButton = By.xpath("//div[@class='login-form']//button[@type='submit']");
-    private final By loginError = By.xpath("//form[@action='/login']//p[contains(text(), 'Your email or password is incorrect')]");
+    // Common XPath Templates
+    private static final String FORM_LABEL_XPATH = "//div[@class='%s']//h2[contains(text(), '%s')]";
+    private static final String FORM_INPUT_XPATH = "//div[@class='%s']//input[@name='%s']";
+    private static final String FORM_BUTTON_XPATH = "//div[@class='%s']//button[@type='%s']";
+    private static final String FORM_ERROR_XPATH = "//form[@action='/%s']//p";
 
-    private final By registerFormLabel = By.xpath("//div[@class='signup-form']//h2[contains(text(), 'New User Signup!')]");
-    private final By registerEmailInput = By.xpath("//div[@class='signup-form']//input[@name='email']");
-    private final By registerNameInput = By.xpath("//div[@class='signup-form']//input[@name='name']");
-    private final By registerSubmitButton = By.xpath("//div[@class='signup-form']//button[@type='submit']");
-    private final By errorMessage = By.xpath("//form[@action='/signup']//p");
-    public String df = "//div[@class='signup-form']//input[@name='%s']"; // Todo: String.format(df, "email") refactor xpath elelments
+    // Specific identifiers
+    private static final String LOGIN_FORM = "login-form";
+    private static final String REGISTER_FORM = "signup-form";
 
     public LoginPage(WebDriver driver) {
         super(driver);
     }
 
-    public void submitRegisterInfo(String name, String email) {
-        type(registerNameInput, name);
-        type(registerEmailInput, email);
-        click(registerSubmitButton); // split out
+    // Dynamic Locator Helpers
+    private By getFormLabel(String formClass, String labelText) {
+        return By.xpath(String.format(FORM_LABEL_XPATH, formClass, labelText));
+    }
+    private By getFormInput(String formClass, String inputName) {
+        return By.xpath(String.format(FORM_INPUT_XPATH, formClass, inputName));
+    }
+    private By getFormButton(String formClass) {
+        return By.xpath(String.format(FORM_BUTTON_XPATH, formClass, "submit"));
+    }
+    private By getFormError(String actionName) {
+        return By.xpath(String.format(FORM_ERROR_XPATH, actionName));
     }
 
-    public void inputEmail(String value) {
-        type(By.xpath(String.format(df, "email")), value);
+    // Verification Methods
+    public boolean isLoginLabelDisplayed() {
+        return isDisplayed(getFormLabel(LOGIN_FORM, "Login to your account"));
     }
-
-    public void inputName(String value) {
-        type(By.xpath(String.format(df, "name")), value);
+    public boolean isRegisterLabelDisplayed() {
+        return isDisplayed(getFormLabel(REGISTER_FORM, "New User Signup!"));
     }
-
-    public void inputFieldAndValue(String field, String value) {
-        type(By.xpath(String.format(df, field)), value);
-    }
-
-    public void clickRegisterButton() {
-        click(registerSubmitButton);
-    }
-
-    public void submitLoginInfo(String email, String password) {
-        type(loginEmailInput, email);
-        type(loginPasswordInput, password);
-        click(loginSubmitButton);
-    }
-
-    public boolean isExistingEmailErrorDisplayed() {
-        return isDisplayed(errorMessage);
-    }
-
-    public String getErrorMessage() {
-        return waitUntilVisible(errorMessage).getText();
-    }
-
     public boolean isLoginErrorDisplayed() {
-        return isDisplayed(loginError);
+        return isDisplayed(getFormError("login"));
+    }
+    public boolean isExistingEmailErrorDisplayed() {
+        return isDisplayed(getFormError("signup"));
+    }
+    public String getRegisterErrorMessage() {
+        return waitUntilVisible(getFormError("signup")).getText();
     }
 
-    public boolean hasLoginLabelDisplayed() {
-        return isDisplayed(loginFormLabel);
+
+    public void fillNameAndEmailOnLogin(String name, String email) {
+        type(getFormInput(LOGIN_FORM, "email"), name);
+        type(getFormInput(LOGIN_FORM, "password"), email);
+    }
+    public void clickLoginSubmitButton() {
+        click(getFormButton(LOGIN_FORM));
     }
 
-    public boolean hasRegisterLabelDisplayed() {
-        return isDisplayed(registerFormLabel);
+    public void fillNameAndEmailOnRegistration(String name, String email) {
+        type(getFormInput(REGISTER_FORM, "name"), name);
+        type(getFormInput(REGISTER_FORM, "email"), email);
+    }
+    public void clickRegistrationSubmitButton() {
+        click(getFormButton(REGISTER_FORM));
     }
 }

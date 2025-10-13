@@ -5,6 +5,7 @@ import enrich_exercises.page_objects.*;
 import enrich_exercises.utils.TestDataLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -15,9 +16,19 @@ public class UserRegisterTest extends BaseTest {
 
     private static final Logger logger = LogManager.getLogger(UserRegisterTest.class);
 
+    private void handleExistingEmail(LoginPage loginPage, String fullName) {
+        var newEmail = "sang" + System.currentTimeMillis() + "@gmail.com";
+        loginPage.fillNameAndEmailOnRegistration(fullName, newEmail);
+        loginPage.clickRegistrationSubmitButton();
+        logger.warn("Duplicated email.. added it with timestamp: {}", newEmail);
+    }
+
     @Test
+    @DisplayName("Test Case 1: Register User")
     public void testRegisterAndThenDelete() {
-        driver.get("https://automationexercise.com/");
+        logger.info("1. Launch browser");
+        logger.info("2. Navigate to url");
+        driver.get(HomePage.URL);
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
@@ -28,24 +39,29 @@ public class UserRegisterTest extends BaseTest {
         AccountCreatedPage accountCreatedPage = new AccountCreatedPage(driver);
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
-        // 3. Verify that home page is visible successfully
+        logger.info("3. Verify that home page is visible successfully");
         assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
+
+        logger.info("4. Click on 'Signup / Login' button");
         homePage.clickLoginButton();
 
-        // 5. Verify 'New User Signup!' is visible
-        assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");
+        logger.info("5. Verify 'New User Signup!' is visible");
+        assertTrue(loginPage.isRegisterLabelDisplayed(), "Failed to verify register form label");
 
-        loginPage.submitRegisterInfo(userFullName, user.email);
+        logger.info("6. Enter name and email address");
+        loginPage.fillNameAndEmailOnRegistration(userFullName, user.email);
+        logger.info("7. Click 'Signup' button");
+        loginPage.clickRegistrationSubmitButton();
 
+        // handle existing email
         if (loginPage.isExistingEmailErrorDisplayed()) {
-            var newEmail = "sang" + System.currentTimeMillis() + "@gmail.com";
-            loginPage.submitRegisterInfo(userFullName, newEmail);
-            logger.warn("Duplicated email.. added it with timestamp: {}", newEmail);
+            handleExistingEmail(loginPage, userFullName);
         }
 
-        // 8. Verify that 'ENTER ACCOUNT INFORMATION' is visible
+        logger.info("8. Verify that 'ENTER ACCOUNT INFORMATION' is visible");
         assertTrue(signUpPage.isFormLabelDisplayed(), "Failed to verify information form label");
 
+        logger.info("9-13 Fill details: Title, Name, Email, Password, Date of birth"); //get from UserRegisterData.json
         signUpPage.submitAllAccountInfo(
                 user.title,
                 user.password,
@@ -66,26 +82,29 @@ public class UserRegisterTest extends BaseTest {
                 user.receiveOffers
         );
 
-        // 14. Verify that 'ACCOUNT CREATED!' is visible
+        logger.info("14. Verify that 'ACCOUNT CREATED!' is visible");
         assertTrue(accountCreatedPage.isAccountCreatedMessageDisplayed(), "Failed: Account not created.");
+
+        logger.info("15. Click 'Continue' button");
         accountCreatedPage.clickContinue();
 
-        // 16. Verify that 'Logged in as username' is visible
+        logger.info("16. Verify that 'Logged in as username' is visible");
         assertTrue(homePage.isLoggedIn(), "Failed: User not logged in.");
 
-//        homePage.clickDeleteButton();
-//        // 18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button
-//        assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
-//        deleteAccountPage.clickContinueButton();
+        logger.info("17. Click 'Delete Account' button");
+        homePage.clickDeleteButton();
+        assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
 
-        assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
-
-        logger.info("Account registered and deleted successfully!");
+        logger.info("18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button");
+        deleteAccountPage.clickContinueButton();
     }
 
-//    @Test
+    @Test
+    @DisplayName("Test Case 5: Register User with existing email")
     public void testRegisterUserWithExistingEmail() {
-        driver.get("https://automationexercise.com/");
+        logger.info("1. Launch browser");
+        logger.info("2. Navigate to url");
+        driver.get(HomePage.URL);
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
         UserRegisterData user = users.get(1);
         String userFullName = user.firstName + " " + user.lastName;
@@ -93,22 +112,26 @@ public class UserRegisterTest extends BaseTest {
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
 
-        AccountCreatedPage accountCreatedPage = new AccountCreatedPage(driver);
-        DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
-
-        // 3. Verify that home page is visible successfully
+        logger.info("3. Verify that home page is visible successfully");
         assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title");
+
+        logger.info("4. Click on 'Signup / Login' button");
         homePage.clickLoginButton();
 
-        // 5. Verify 'New User Signup!' is visible
-        assertTrue(loginPage.hasRegisterLabelDisplayed(), "Failed to verify register form label");  // custom a verify function , use soft assertion
+        logger.info("5. Verify 'New User Signup!' is visible");
+        assertTrue(loginPage.isRegisterLabelDisplayed(), "Failed to verify register form label");
 
-        loginPage.inputFieldAndValue("email", user.email);
-        loginPage.submitRegisterInfo(userFullName, user.email);
+        logger.info("6. Enter name and already registered email address");
+        loginPage.fillNameAndEmailOnRegistration(userFullName, user.email);
+
+        logger.info("7. Click 'Signup' button");
+        loginPage.clickRegistrationSubmitButton();
+
+        logger.info("8. Verify error 'Email Address already exist!' is visible");
         assertTrue(loginPage.isExistingEmailErrorDisplayed());
 
-        assertEquals("Email Address already exist!", loginPage.getErrorMessage());
-        logger.info("Successfully test existing email registering!");
+
+        assertEquals("Email Address already exist!", loginPage.getRegisterErrorMessage());
     }
 }
 
