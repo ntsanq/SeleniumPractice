@@ -48,4 +48,16 @@ public class ContactUsPage extends BasePage {
         type(fileUploadInput, filePath);
         click(submitButton);
     }
+
+    public boolean isSubmissionAlertDisplayed() {
+        return isAlertPresent();
+    }
+
+    public String getSubmissionAlertText() {
+        return getAlertText();
+    }
+
+    public void confirmSubmissionAlert() {
+        acceptAlert();
+    }
 }

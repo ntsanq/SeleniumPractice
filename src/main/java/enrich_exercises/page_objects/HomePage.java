@@ -14,6 +14,7 @@ public class HomePage extends BasePage {
     private final By contactUsLink = By.xpath("//a[contains(text(), 'Contact us')]");
     private final By testCasesLink = By.xpath("//a[contains(text(), 'Test Cases')]");
     private final By allProductsLink = By.xpath("//a[contains(text(), 'Products')]");
+    private final By cartPageLink = By.xpath("//a[contains(text(), 'Cart')]");
 
     // Footer
     private final By subscriptionLabel = By.xpath("//h2[contains(text(), 'Subscription')]");
@@ -68,4 +69,7 @@ public class HomePage extends BasePage {
         click(subscribeButton);
     }
 
+    public void clickCartPageLink() {
+        click(cartPageLink);
+    }
 }

@@ -50,8 +50,8 @@ public class ContactUsTest extends BaseTest {
             System.getProperty("user.dir") + "/" + contactData.filePath
         );
         logger.info("9. Click OK button");
-        assertTrue(contactUsPage.isAlertPresent());
-        assertEquals("Press OK to proceed!", contactUsPage.getAlertText());
+        assertTrue(contactUsPage.isSubmissionAlertDisplayed());
+        assertEquals("Press OK to proceed!", contactUsPage.getSubmissionAlertText());
         contactUsPage.confirmSubmittingAlert();
 
         logger.info("10. Verify success message 'Success! Your details have been submitted successfully.' is visible");

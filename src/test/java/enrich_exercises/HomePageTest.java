@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class HomePageTest extends BaseTest {
-    private static final Logger logger = LogManager.getLogger(HomePageTest.class);
+    private static final Logger logger = LogManager.getLogger();
 
     @Test
     @DisplayName("Test Case 10: Verify Subscription in home page")

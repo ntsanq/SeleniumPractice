@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UserRegisterTest extends BaseTest {
 
-    private static final Logger logger = LogManager.getLogger(UserRegisterTest.class);
+    private static final Logger logger = LogManager.getLogger();
 
     private void handleExistingEmail(LoginPage loginPage, String fullName) {
         var newEmail = "sang" + System.currentTimeMillis() + "@gmail.com";

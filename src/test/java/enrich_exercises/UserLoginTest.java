@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class UserLoginTest extends BaseTest {
-    private static final Logger logger = LogManager.getLogger(UserLoginTest.class);
+    private static final Logger logger = LogManager.getLogger();
 
     @Test
     @DisplayName("Test Case 2: Login User with correct email and password")

@@ -15,7 +15,13 @@ public class AllProductsPage extends BasePage {
     private final By productCards = By.xpath("//div[@class='single-products']");
     private final By searchInput = By.id("search_product");
     private final By submitSearchButton = By.id("submit_search");
-    private final By searchedProductsLabel =  By.xpath("//h2[contains(text(), 'Searched Products')]");
+    private final By searchedProductsLabel = By.xpath("//h2[contains(text(), 'Searched Products')]");
+
+    private final By childAddToCartButton = By.xpath(".//div/a[contains(text(), 'Add to cart')]");
+
+    private final By modal = By.id("cartModal");
+    private final By childContinueShoppingButton = By.xpath(".//button[contains(text(), 'Continue Shopping')]");
+    private final By childViewCartLink = By.xpath("//a[contains(., 'View Cart')]");
 
     public AllProductsPage(WebDriver driver) {
         super(driver);
@@ -71,4 +77,27 @@ public class AllProductsPage extends BasePage {
         return isDisplayed(searchedProductsLabel);
     }
 
+    public void addFirstProductToCart() {
+        WebElement firstCard = waitUntilAllVisible(productCards).getFirst();
+        hover(firstCard);
+        WebElement addButton = firstCard.findElement(childAddToCartButton);
+        click(addButton);
+    }
+
+    public void addSecondProductToCart() {
+        WebElement secondCard = waitUntilAllVisible(productCards).get(1);
+        hover(secondCard);
+        WebElement addButton = secondCard.findElement(childAddToCartButton);
+        click(addButton);
+    }
+
+    public void clickContinueButtonAfterAddingToCart() {
+        WebElement continueButton = waitUntilVisible(modal).findElement(childContinueShoppingButton);
+        continueButton.click();
+    }
+
+    public void clickViewCartLink() {
+        WebElement continueModal = waitUntilVisible(modal);
+        click(continueModal.findElement(childViewCartLink));
+    }
 }

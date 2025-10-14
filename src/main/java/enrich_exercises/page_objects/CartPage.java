@@ -1,0 +1,55 @@
+package enrich_exercises.page_objects;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+public class CartPage extends BasePage {
+    public static final String TITLE = "Automation Exercise - Checkout";
+
+
+    private final By cartRows = By.xpath("//tr[contains(@id,'product')]");
+    private final By productName = By.xpath(".//a[contains(@href, '/product_details/')]");
+    private final By price = By.xpath(".//td[@class='cart_price']/p");
+    private final By quantity = By.xpath(".//td[@class='cart_quantity']/button");
+    private final By total = By.xpath(".//td[@class='cart_total']/p");
+
+    // Footer
+    private final By subscriptionLabel = By.xpath("//h2[contains(text(), 'Subscription')]");
+    private final By footerEmailInput = By.id("susbscribe_email");
+    private final By subscribeButton = By.id("subscribe");
+
+
+    public CartPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void scrollToFooterEmailInput() {
+        scrollIntoView(waitUntilVisible(footerEmailInput));
+    }
+
+    public void typeOnFooterEmailInput(String email) {
+        type(footerEmailInput, email);
+    }
+
+    public boolean isSubscriptionLabelDisplayed() {
+        return isDisplayed(subscriptionLabel);
+    }
+
+    public void clickSubscribeButton() {
+        click(subscribeButton);
+    }
+
+    public int getProductCount() {
+        return waitUntilAllVisible(cartRows).size();
+    }
+
+    public boolean verifyProductDetails(int index) {
+        WebElement row = waitUntilAllVisible(cartRows).get(index);
+        return row.findElement(productName).isDisplayed()
+                && row.findElement(price).isDisplayed()
+                && row.findElement(quantity).isDisplayed()
+                && row.findElement(total).isDisplayed();
+    }
+
+}

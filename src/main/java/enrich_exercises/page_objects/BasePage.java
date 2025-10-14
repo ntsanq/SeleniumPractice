@@ -1,15 +1,20 @@
 package enrich_exercises.page_objects;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 public class BasePage {
     protected WebDriver driver;
     protected WebDriverWait wait;
+
+    private static final Logger logger = LogManager.getLogger(BasePage.class);
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
@@ -17,53 +22,106 @@ public class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(defaultTimeout));
     }
 
+    /* =========================
+       WAIT HELPERS
+       ========================= */
     protected WebElement waitUntilVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-    }
-
-    protected java.util.List<WebElement> waitUntilAllVisible(By locator) {
-        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
     protected WebElement waitUntilClickable(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    protected List<WebElement> waitUntilAllVisible(By locator) {
+        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+    }
+
+    /* =========================
+       CLICK METHODS
+       ========================= */
     protected void click(By locator) {
+        WebElement element = waitUntilClickable(locator);
+        click(element);
+    }
+
+    protected void click(WebElement element) {
         try {
-            WebElement element = waitUntilClickable(locator);
             scrollIntoView(element);
             element.click();
         } catch (ElementClickInterceptedException e) {
-            WebElement element = waitUntilVisible(locator);
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            logger.warn("⚠️ Click intercepted — retrying with JS click...");
+            try {
+                ((JavascriptExecutor) driver)
+                        .executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            } catch (Exception jsEx) {
+                logger.error("❌ JS click also failed: {}", jsEx.getMessage());
+                throw jsEx;
+            }
+        } catch (Exception e) {
+            logger.error("❌ Click failed on element: {}", e.getMessage());
+            throw e;
         }
     }
 
-    protected void scrollIntoView(WebElement element) {
+    /* =========================
+       TYPE METHODS
+       ========================= */
+    protected void type(By locator, String text) {
+        WebElement element = waitUntilVisible(locator);
+        type(element, text);
+    }
+
+    protected void type(WebElement element, String text) {
+        element.clear();
+        element.sendKeys(text);
+    }
+
+    /* =========================
+       HOVER METHODS
+       ========================= */
+    protected void hover(By locator) {
+        WebElement element = waitUntilVisible(locator);
+        hover(element);
+    }
+
+    protected void hover(WebElement element) {
+        scrollIntoView(element);
         Actions actions = new Actions(driver);
         actions.moveToElement(element)
-                .pause(Duration.ofMillis(200))
+                .pause(Duration.ofMillis(300))
                 .perform();
     }
 
-    protected void type(By locator, String text) {
-        WebElement element = waitUntilVisible(locator);
-        element.clear();
-        element.sendKeys(text);
+    /* =========================
+       SCROLL & DISPLAY HELPERS
+       ========================= */
+    protected void scrollIntoView(WebElement element) {
+        try {
+            new Actions(driver)
+                    .moveToElement(element)
+                    .pause(Duration.ofMillis(200))
+                    .perform();
+        } catch (Exception e) {
+            logger.warn("⚠️ Fallback scrollIntoView with JS: {}", e.getMessage());
+            ((JavascriptExecutor) driver)
+                    .executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+        }
     }
 
     protected boolean isDisplayed(By locator) {
         try {
             return waitUntilVisible(locator).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException | NoSuchElementException e) {
             return false;
         }
     }
 
-
-    public boolean isAlertPresent() {
+    /* =========================
+       ALERT HANDLERS
+       ========================= */
+    protected boolean isAlertPresent() {
         try {
             wait.withTimeout(Duration.ofSeconds(3))
                     .until(ExpectedConditions.alertIsPresent());
@@ -73,7 +131,7 @@ public class BasePage {
         }
     }
 
-    public String getAlertText() {
+    protected String getAlertText() {
         try {
             Alert alert = driver.switchTo().alert();
             return alert.getText();
@@ -82,27 +140,34 @@ public class BasePage {
         }
     }
 
-    public void acceptAlert() {
+    protected void acceptAlert() {
         try {
-            Alert alert = driver.switchTo().alert();
-            alert.accept();
-        } catch (NoAlertPresentException ignored) {
-        }
+            driver.switchTo().alert().accept();
+        } catch (NoAlertPresentException ignored) {}
     }
 
-    public void dismissAlert() {
+    protected void dismissAlert() {
         try {
-            Alert alert = driver.switchTo().alert();
-            alert.dismiss();
-        } catch (NoAlertPresentException ignored) {
-        }
+            driver.switchTo().alert().dismiss();
+        } catch (NoAlertPresentException ignored) {}
     }
 
-    public void sendKeysToAlert(String text) {
+    protected void sendKeysToAlert(String text) {
         try {
-            Alert alert = driver.switchTo().alert();
-            alert.sendKeys(text);
-        } catch (NoAlertPresentException ignored) {
+            driver.switchTo().alert().sendKeys(text);
+        } catch (NoAlertPresentException ignored) {}
+    }
+
+    /* =========================
+       UTILITY: HIDE ADS
+       ========================= */
+    protected void hideAds() {
+        try {
+            ((JavascriptExecutor) driver).executeScript(
+                    "document.querySelectorAll('iframe, ins, .adsbygoogle').forEach(e => e.style.display='none');"
+            );
+        } catch (Exception e) {
+            logger.warn("⚠️ Failed to hide ads: {}", e.getMessage());
         }
     }
 }
