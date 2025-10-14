@@ -13,7 +13,8 @@ public class ProductDetailsPage extends BasePage {
     private final By availability = By.xpath("//p[b[normalize-space(text())='Availability:']]");
     private final By condition   = By.xpath("//p[b[normalize-space(text())='Condition:']]");
     private final By brand = By.xpath("//p[b[normalize-space(text())='Brand:']]");
-    private final By addToCartButton = By.xpath("//button[contains(text(), 'Add to cart')]");
+    private final By addToCartButton = By.xpath("//button[contains(., 'Add to cart')]");
+    private final By hiddenProductId = By.id("product_id");
 
     public ProductDetailsPage(WebDriver driver) {
         super(driver);
@@ -35,6 +36,10 @@ public class ProductDetailsPage extends BasePage {
         return waitUntilVisible(quantityInput).getAttribute("value");
     }
 
+    public void setQuantity(String quantity) {
+        type(quantityInput, "4");
+    }
+
     public String getAvailability() {
         return waitUntilVisible(availability).getText().replace("Availability:", "");
     }
@@ -45,6 +50,11 @@ public class ProductDetailsPage extends BasePage {
 
     public String getBrand() {
         return waitUntilVisible(brand).getText().replace("Brand:", "");
+    }
+
+
+    public String getHiddenProductId() {
+        return driver.findElement(hiddenProductId).getAttribute("value");
     }
 
     public void clickAddToCart() {

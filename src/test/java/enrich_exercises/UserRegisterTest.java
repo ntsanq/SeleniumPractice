@@ -26,8 +26,8 @@ public class UserRegisterTest extends BaseTest {
     @Test
     @DisplayName("Test Case 1: Register User")
     public void testRegisterAndThenDelete() {
-        logStep("1. Launch browser", () -> {
-        });
+        logStep("1. Launch browser", () -> {});
+
         logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
 
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");
@@ -93,8 +93,8 @@ public class UserRegisterTest extends BaseTest {
     @Test
     @DisplayName("Test Case 5: Register User with existing email")
     public void testRegisterUserWithExistingEmail() {
-        logStep("1. Launch browser", () -> {
-        });
+        logStep("1. Launch browser", () -> {});
+
         logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
 
         List<UserRegisterData> users = TestDataLoader.loadUserRegistrationData("userRegisterData.json");

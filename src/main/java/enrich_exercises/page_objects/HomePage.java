@@ -7,6 +7,7 @@ public class HomePage extends BasePage {
     public static final String TITLE = "Automation Exercise";
     public static final String URL = "https://automationexercise.com/";
 
+    // Navigation items
     private final By loginButton = By.xpath("//a[contains(text(), 'Signup / Login')]");
     private final By logoutButton = By.xpath("//a[contains(text(), 'Logout')]");
     private final By loggedInUserTitle = By.xpath("//a[contains(text(), 'Logged in as')]");
@@ -15,6 +16,9 @@ public class HomePage extends BasePage {
     private final By testCasesLink = By.xpath("//a[contains(text(), 'Test Cases')]");
     private final By allProductsLink = By.xpath("//a[contains(text(), 'Products')]");
     private final By cartPageLink = By.xpath("//a[contains(text(), 'Cart')]");
+
+    // Products list
+    private final By viewProductLink = By.xpath("//div[@class='choose']//a[contains(text(), 'View Product')]");
 
     // Footer
     private final By subscriptionLabel = By.xpath("//h2[contains(text(), 'Subscription')]");
@@ -71,5 +75,9 @@ public class HomePage extends BasePage {
 
     public void clickCartPageLink() {
         click(cartPageLink);
+    }
+
+    public void clickOnAnyViewProductLink() {
+        click(viewProductLink);
     }
 }

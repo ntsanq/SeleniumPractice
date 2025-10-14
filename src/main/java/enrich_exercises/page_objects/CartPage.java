@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 public class CartPage extends BasePage {
     public static final String TITLE = "Automation Exercise - Checkout";
 
-
     private final By cartRows = By.xpath("//tr[contains(@id,'product')]");
     private final By productName = By.xpath(".//a[contains(@href, '/product_details/')]");
     private final By price = By.xpath(".//td[@class='cart_price']/p");
@@ -50,6 +49,17 @@ public class CartPage extends BasePage {
                 && row.findElement(price).isDisplayed()
                 && row.findElement(quantity).isDisplayed()
                 && row.findElement(total).isDisplayed();
+    }
+
+    public boolean isProductDisplayed(String productId) {
+        return !driver.findElements(By.xpath("//tr[@id='product-" + productId + "']")).isEmpty();
+    }
+
+    public String getProductQuantity(String productId) {
+        WebElement quantityElement = waitUntilVisible(
+                By.xpath("//tr[@id='product-" + productId + "']//button[@class='disabled']")
+        );
+        return quantityElement.getText().trim();
     }
 
 }

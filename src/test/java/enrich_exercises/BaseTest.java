@@ -24,6 +24,7 @@ public class BaseTest {
 
     @BeforeEach
     void logTestStart(TestInfo testInfo) {
+        driver.manage().deleteAllCookies();
         String className = this.getClass().getSimpleName();
         String methodName = testInfo.getTestMethod()
                 .map(Method::getName)

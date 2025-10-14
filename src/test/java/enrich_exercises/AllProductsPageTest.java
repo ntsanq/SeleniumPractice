@@ -45,8 +45,8 @@ public class AllProductsPageTest extends BaseTest {
         AllProductsPage allProductsPage = new AllProductsPage(driver);
         String keyword = "stylish";
 
-        logStep("1. Launch browser", () -> {
-        });
+        logStep("1. Launch browser", () -> {});
+
         logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
 
         logStep("3. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle(), "Home page title mismatch"));

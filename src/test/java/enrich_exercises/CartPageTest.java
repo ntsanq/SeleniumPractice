@@ -3,6 +3,7 @@ package enrich_exercises;
 import enrich_exercises.page_objects.AllProductsPage;
 import enrich_exercises.page_objects.CartPage;
 import enrich_exercises.page_objects.HomePage;
+import enrich_exercises.page_objects.ProductDetailsPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -14,8 +15,7 @@ public class CartPageTest extends BaseTest {
     @Test
     @DisplayName("Test Case 11: Verify Subscription in Cart page")
     public void testSubscriptionInCartPage() {
-        logStep("1. Launch browser", () -> {
-        });
+        logStep("1. Launch browser", () -> {});
 
         logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
 
@@ -38,11 +38,11 @@ public class CartPageTest extends BaseTest {
         logStep("8. Verify success message 'You have been successfully subscribed!' is visible", () -> assertTrue(driver.getPageSource().contains("You have been successfully subscribed!")));
     }
 
+
     @Test
     @DisplayName("Test Case 12: Add Products in Cart")
     public void testAddProductInCart() {
-        logStep("1. Launch browser", () -> {
-        });
+        logStep("1. Launch browser", () -> {});
 
         logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
 
@@ -66,6 +66,44 @@ public class CartPageTest extends BaseTest {
             assertEquals(2, cartPage.getProductCount());
             assertTrue(cartPage.verifyProductDetails(0));
             assertTrue(cartPage.verifyProductDetails(1));
+        });
+    }
+
+    @Test
+    @DisplayName("Test Case 13: Verify Product quantity in Cart")
+    public void testProductQuantityInCart() {
+        logStep("1. Launch browser", () -> {});
+
+        logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
+
+        HomePage homePage = new HomePage(driver);
+        AllProductsPage allProductsPage = new AllProductsPage(driver);
+        ProductDetailsPage productDetailsPage = new ProductDetailsPage(driver);
+        CartPage cartPage = new CartPage(driver);
+
+        logStep("3. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle()));
+
+        logStep("4. Click 'View Product' for any product on home page", homePage::clickOnAnyViewProductLink);
+
+        logStep("5. Verify product detail is opened", () -> assertEquals(ProductDetailsPage.TITLE, driver.getTitle()));
+
+
+        final String productId = productDetailsPage.getHiddenProductId();
+        final String expectedQuantity = "4";
+        logStep("6. Increase quantity to 4", () -> {
+            productDetailsPage.setQuantity("4");
+            productDetailsPage.getHiddenProductId();
+        });
+
+        logStep("7. Click 'Add to cart' button", productDetailsPage::clickAddToCart);
+
+        logStep("8. Click 'View Cart' button", allProductsPage::clickViewCartLink);
+
+        logStep("9. Verify that product is displayed in cart page with exact quantity", () -> {
+            assertTrue(cartPage.isProductDisplayed(productId),
+                    "Expected product ID not found in cart: " + productId);
+            assertEquals(expectedQuantity, cartPage.getProductQuantity(productId),
+                    "Incorrect quantity in cart for product ID: " + productId);
         });
     }
 }
