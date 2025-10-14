@@ -16,21 +16,19 @@ public class TestCasePageTest extends BaseTest {
     @Test
     @DisplayName("Test Case 7: Verify Test Cases Page")
     public void testAccessingThePage() {
-        logger.info("1. Launch browser");
-        logger.info("2. Navigate to url");
-        driver.get(HomePage.URL);
-
         HomePage homePage = new HomePage(driver);
         TestCasesPage testCasesPage = new TestCasesPage(driver);
 
-        logger.info("3. Verify that home page is visible successfully");
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("1. Launch browser and navigate to URL", () -> driver.get(HomePage.URL));
 
-        logger.info("4. Click on 'Test Cases' button");
-        homePage.clickTestCasesLink();
+        logStep("2. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle(), "Home page title mismatch"));
 
-        logger.info("5. Verify user is navigated to test cases page successfully");
-        assertTrue(testCasesPage.isPageLabelDisplayed(), "Can not find Test cases label");
-        assertEquals("Automation Practice Website for UI Testing - Test Cases", driver.getTitle(), "Page title is not match");
+        logStep("3. Click on 'Test Cases' button", homePage::clickTestCasesLink);
+
+        logStep("4. Verify user is navigated to Test Cases page successfully", () -> {
+            assertTrue(testCasesPage.isPageLabelDisplayed(), "Test Cases label not visible on page");
+            assertEquals("Automation Practice Website for UI Testing - Test Cases", driver.getTitle(), "Page title does not match expected value");
+        });
     }
+
 }

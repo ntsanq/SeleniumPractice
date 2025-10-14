@@ -40,4 +40,14 @@ public class BaseTest {
 
         logger.info("===== Completed Test: {}.{} =====\n", className, methodName);
     }
+
+    protected void logStep(String stepDescription, Runnable action) {
+        try {
+            action.run();
+            logger.info(stepDescription + " ✅");
+        } catch (AssertionError | Exception e) {
+            logger.error(stepDescription+ " ❌");
+            throw e;
+        }
+    }
 }

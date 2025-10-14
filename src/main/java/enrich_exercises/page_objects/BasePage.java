@@ -50,10 +50,8 @@ public class BasePage {
             scrollIntoView(element);
             element.click();
         } catch (ElementClickInterceptedException e) {
-            logger.warn("⚠️ Click intercepted — retrying with JS click...");
             try {
-                ((JavascriptExecutor) driver)
-                        .executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
                 ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
             } catch (Exception jsEx) {
                 logger.error("❌ JS click also failed: {}", jsEx.getMessage());

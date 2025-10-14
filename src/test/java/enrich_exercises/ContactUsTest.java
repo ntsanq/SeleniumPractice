@@ -20,45 +20,34 @@ public class ContactUsTest extends BaseTest {
     @Test
     @DisplayName("Test Case 6: Contact Us Form")
     public void testAccessContactUsPage() {
-        logger.info("1. Launch browser");
-        logger.info("2. Navigate to url");
-        driver.get(HomePage.URL);
-
         List<ContactUsData> contactsData = TestDataLoader.loadContactUsData("contactUsData.json");
         ContactUsData contactData = contactsData.getFirst();
 
         HomePage homePage = new HomePage(driver);
         ContactUsPage contactUsPage = new ContactUsPage(driver);
 
-        logger.info("3. Verify that home page is visible successfully");
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("1. Launch browser and navigate to URL", () -> driver.get(HomePage.URL));
 
-        logger.info("4. Click on 'Contact Us' button");
-        homePage.clickContactUsLink();
+        logStep("2. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle(), "Home page title mismatch"));
 
-        logger.info("5. Verify 'GET IN TOUCH' is visible");
-        assertTrue(contactUsPage.isFormLabelDisplayed());
+        logStep("3. Click on 'Contact Us' button", homePage::clickContactUsLink);
 
-        logger.info("6. Enter name, email, subject and message");
-        logger.info("7. Upload file");
-        logger.info("8. Click 'Submit' button");
-        contactUsPage.submitForm(
-            contactData.name,
-            contactData.email,
-            contactData.subject,
-            contactData.message,
-            System.getProperty("user.dir") + "/" + contactData.filePath
-        );
-        logger.info("9. Click OK button");
-        assertTrue(contactUsPage.isSubmissionAlertDisplayed());
-        assertEquals("Press OK to proceed!", contactUsPage.getSubmissionAlertText());
-        contactUsPage.confirmSubmittingAlert();
+        logStep("4. Verify 'GET IN TOUCH' is visible", () -> assertTrue(contactUsPage.isFormLabelDisplayed(), "'GET IN TOUCH' label is not visible"));
 
-        logger.info("10. Verify success message 'Success! Your details have been submitted successfully.' is visible");
-        assertTrue(contactUsPage.isSuccessMessageDisplayed());
+        logStep("5. Enter name, email, subject and message, upload file, and click 'Submit' button", () -> contactUsPage.submitForm(contactData.name, contactData.email, contactData.subject, contactData.message, System.getProperty("user.dir") + "/" + contactData.filePath));
 
-        logger.info("11. Click 'Home' button and verify that landed to home page successfully");
-        contactUsPage.clickBackHome();
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("6. Verify submission alert is displayed and confirm it", () -> {
+            assertTrue(contactUsPage.isSubmissionAlertDisplayed(), "Submission alert not displayed");
+            assertEquals("Press OK to proceed!", contactUsPage.getSubmissionAlertText(), "Unexpected alert message");
+            contactUsPage.confirmSubmittingAlert();
+        });
+
+        logStep("7. Verify success message 'Success! Your details have been submitted successfully.' is visible", () -> assertTrue(contactUsPage.isSuccessMessageDisplayed(), "Success message not displayed"));
+
+        logStep("8. Click 'Home' button and verify that landed to home page successfully", () -> {
+            contactUsPage.clickBackHome();
+            assertEquals(HomePage.TITLE, driver.getTitle(), "User did not navigate back to home page");
+        });
     }
+
 }

@@ -22,12 +22,8 @@ public class UserLoginTest extends BaseTest {
     @Test
     @DisplayName("Test Case 2: Login User with correct email and password")
     public void testLoginWithCorrectInfo() {
-        logger.info("1. Launch browser");
-        logger.info("2. Navigate to url");
-        driver.get(HomePage.URL);
         List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
-        UserLoginData user1 = users.getFirst(); // first user for this test
-
+        UserLoginData user1 = users.getFirst();
         String email = user1.email;
         String password = user1.password;
 
@@ -35,107 +31,84 @@ public class UserLoginTest extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
 
+        logStep("1. Launch browser and navigate to URL", () -> driver.get(HomePage.URL));
 
-        logger.info("3. Verify that home page is visible successfully");
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("2. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle(), "Home page title does not match"));
 
-        logger.info("4. Click on 'Signup / Login' button");
-        homePage.clickLoginButton();
+        logStep("3. Click on 'Signup / Login' button", homePage::clickLoginButton);
 
-        logger.info("5. Verify 'Login to your account' is visible");
-        assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!");
+        logStep("4. Verify 'Login to your account' is visible", () -> assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!"));
 
-        logger.info("6. Enter correct email address and password");
-        loginPage.fillNameAndEmailOnLogin(email, password);
+        logStep("5. Enter correct email address and password", () -> loginPage.fillNameAndEmailOnLogin(email, password));
 
-        logger.info("7. Click 'login' button");
-        loginPage.clickLoginSubmitButton();
-        assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password");
+        logStep("6. Click 'Login' button", loginPage::clickLoginSubmitButton);
 
-        logger.info("8. Verify that 'Logged in as username' is visible");
-        homePage.isLoggedIn();
+        logStep("7. Verify successful login and no error message", () -> assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password"));
 
-        logger.info("9. Click 'Delete Account' button");
-        homePage.clickDeleteButton();
+        logStep("8. Verify that 'Logged in as username' is visible", homePage::isLoggedIn);
 
-        logger.info("10. Verify that 'ACCOUNT DELETED!' is visible");
-        assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
+        logStep("9. Click 'Delete Account' button", homePage::clickDeleteButton);
+
+        logStep("10. Verify that 'ACCOUNT DELETED!' is visible", () -> assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted."));
     }
-
 
     @Test
     @DisplayName("Test Case 3: Login User with incorrect email and password")
     public void testLoginWithIncorrectInfo() {
-        logger.info("1. Launch browser");
-        logger.info("2. Navigate to url");
-        driver.get(HomePage.URL);
         String email = "something@gmail.com";
         String password = "somepassword";
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
 
-        logger.info("3. Verify that home page is visible successfully");
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("1. Launch browser and navigate to URL", () -> driver.get(HomePage.URL));
 
-        logger.info("4. Click on 'Signup / Login' button");
-        homePage.clickLoginButton();
+        logStep("2. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle()));
 
-        logger.info("5. Verify 'Login to your account' is visible");
-        assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!");
+        logStep("3. Click on 'Signup / Login' button", homePage::clickLoginButton);
 
-        logger.info("6. Enter correct email address and password");
-        loginPage.fillNameAndEmailOnLogin(email, password);
+        logStep("4. Verify 'Login to your account' is visible", () -> assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!"));
 
-        logger.info("7. Click 'login' button");
-        loginPage.clickLoginSubmitButton();
+        logStep("5. Enter incorrect email address and password", () -> loginPage.fillNameAndEmailOnLogin(email, password));
 
-        logger.info("8. Verify error 'Your email or password is incorrect!' is visible");
-        assertTrue(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password");
+        logStep("6. Click 'Login' button", loginPage::clickLoginSubmitButton);
 
-        logger.info("Successfully test Logged in with incorrect info!");
+        logStep("7. Verify error 'Your email or password is incorrect!' is visible", () -> assertTrue(loginPage.isLoginErrorDisplayed(), "Expected login error message not visible"));
+
+        logger.info("✅ Successfully verified login with incorrect info.");
     }
 
     @Test
     @Order(0)
     @DisplayName("Test Case 4: Logout User")
     public void testLogoutAfterSuccessLogging() {
-        logger.info("1. Launch browser");
-        logger.info("2. Navigate to url");
-        driver.get(HomePage.URL);
         List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
-        UserLoginData user1 = users.get(1);
-
-        String email = user1.email;
-        String password = user1.password;
+        UserLoginData user = users.get(1);
+        String email = user.email;
+        String password = user.password;
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
 
-        logger.info("3. Verify that home page is visible successfully");
-        assertEquals(HomePage.TITLE, driver.getTitle());
+        logStep("1. Launch browser and navigate to URL", () -> driver.get(HomePage.URL));
 
-        logger.info("4. Click on 'Signup / Login' button");
-        homePage.clickLoginButton();
+        logStep("2. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle()));
 
-        logger.info("5. Verify 'Login to your account' is visible");
-        assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!");
+        logStep("3. Click on 'Signup / Login' button", homePage::clickLoginButton);
 
-        logger.info("6. Enter correct email address and password");
-        loginPage.fillNameAndEmailOnLogin(email, password);
+        logStep("4. Verify 'Login to your account' is visible", () -> assertTrue(loginPage.isLoginLabelDisplayed(), "Login label not found!"));
 
-        logger.info("7. Click 'login' button");
-        loginPage.clickLoginSubmitButton();
-        assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password on " + email);
+        logStep("5. Enter correct email address and password", () -> loginPage.fillNameAndEmailOnLogin(email, password));
 
-        logger.info("8. Verify that 'Logged in as username' is visible");
-        homePage.isLoggedIn();
+        logStep("6. Click 'Login' button", loginPage::clickLoginSubmitButton);
 
-        logger.info("9. Click 'Logout' button");
-        homePage.clickLogoutButton();
+        logStep("7. Verify successful login and no error message", () -> assertFalse(loginPage.isLoginErrorDisplayed(), "Login failed — wrong email or password for " + email));
 
-        logger.info("10. Verify that user is navigated to login page");
-        assertEquals(LoginPage.TITLE, driver.getTitle(), "Failed to verify homepage title");
+        logStep("8. Verify that 'Logged in as username' is visible", homePage::isLoggedIn);
+
+        logStep("9. Click 'Logout' button", homePage::clickLogoutButton);
+
+        logStep("10. Verify that user is navigated to login page", () -> assertEquals(LoginPage.TITLE, driver.getTitle(), "Failed to verify login page title after logout"));
     }
 
 }
