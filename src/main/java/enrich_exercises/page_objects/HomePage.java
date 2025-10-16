@@ -8,14 +8,14 @@ public class HomePage extends BasePage {
     public static final String URL = "https://automationexercise.com/";
 
     // Navigation items
-    private final By loginButton = By.xpath("//a[contains(text(), 'Signup / Login')]");
-    private final By logoutButton = By.xpath("//a[contains(text(), 'Logout')]");
-    private final By loggedInUserTitle = By.xpath("//a[contains(text(), 'Logged in as')]");
-    private final By deleteButton = By.xpath("//a[contains(text(), 'Delete')]");
-    private final By contactUsLink = By.xpath("//a[contains(text(), 'Contact us')]");
-    private final By testCasesLink = By.xpath("//a[contains(text(), 'Test Cases')]");
-    private final By allProductsLink = By.xpath("//a[contains(text(), 'Products')]");
-    private final By cartPageLink = By.xpath("//a[contains(text(), 'Cart')]");
+    private final By loginButton = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Signup / Login')]");
+    private final By logoutButton = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Logout')]");
+    private final By loggedInUserTitle = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Logged in as')]");
+    private final By deleteButton = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Delete Account')]");
+    private final By contactUsLink = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Contact us')]");
+    private final By testCasesLink = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Test Cases')]");
+    private final By allProductsLink = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Products')]");
+    private final By cartPageLink = By.xpath("//ul[contains(@class,'nav')]//li//a[contains(text(), 'Cart')]");
 
     // Products list
     private final By viewProductLink = By.xpath("//div[@class='choose']//a[contains(text(), 'View Product')]");

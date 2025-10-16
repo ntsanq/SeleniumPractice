@@ -1,0 +1,16 @@
+[
+  {
+    "nameOnCard": "Nguyen Thanh Sang",
+    "cardNumber": "1234 1324 1234 1234",
+    "cvc": "123",
+    "expirationMonth": "1",
+    "expirationYear": "2028"
+  },
+  {
+    "nameOnCard": "Nguyen Thanh Sang",
+    "cardNumber": "1234 1324 1234 1234",
+    "cvc": "123",
+    "expirationMonth": "2",
+    "expirationYear": "2018"
+  }
+]

@@ -13,7 +13,7 @@ public class CheckoutPage extends BasePage {
         super(driver);
     }
 
-    public boolean isHeadingDisplay(String text) {
+    public boolean isHeadingDisplayed(String text) {
         By locator = By.xpath(String.format(HEADING_XPATH, text));
         return isDisplayed(locator);
     }
