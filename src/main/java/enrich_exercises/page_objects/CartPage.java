@@ -18,6 +18,7 @@ public class CartPage extends BasePage {
     private final By footerEmailInput = By.id("susbscribe_email");
     private final By subscribeButton = By.id("subscribe");
 
+    private final By proceedCheckoutLink = By.xpath("//a[contains(@class, 'check_out')]");;
 
     public CartPage(WebDriver driver) {
         super(driver);
@@ -60,6 +61,10 @@ public class CartPage extends BasePage {
                 By.xpath("//tr[@id='product-" + productId + "']//button[@class='disabled']")
         );
         return quantityElement.getText().trim();
+    }
+
+    public void clickProceedToCheckoutLink() {
+        click(proceedCheckoutLink);
     }
 
 }

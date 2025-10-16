@@ -41,27 +41,28 @@ public class BasePage {
        CLICK METHODS
        ========================= */
     protected void click(By locator) {
-        WebElement element = waitUntilClickable(locator);
+        WebElement element = waitUntilVisible(locator);
         click(element);
     }
 
     protected void click(WebElement element) {
         try {
             scrollIntoView(element);
-            element.click();
-        } catch (ElementClickInterceptedException e) {
-            try {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
-            } catch (Exception jsEx) {
-                logger.error("❌ JS click also failed: {}", jsEx.getMessage());
-                throw jsEx;
-            }
+            wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+        } catch (ElementClickInterceptedException | TimeoutException e) {
+            logger.warn("⚠️ Click issue — using JS click: {}", e.getMessage());
+            jsClick(element);
         } catch (Exception e) {
-            logger.error("❌ Click failed on element: {}", e.getMessage());
+            logger.error("❌ Click failed: {}", e.getMessage());
             throw e;
         }
     }
+
+    private void jsClick(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", element);
+    }
+
 
     /* =========================
        TYPE METHODS
@@ -141,19 +142,22 @@ public class BasePage {
     protected void acceptAlert() {
         try {
             driver.switchTo().alert().accept();
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 
     protected void dismissAlert() {
         try {
             driver.switchTo().alert().dismiss();
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 
     protected void sendKeysToAlert(String text) {
         try {
             driver.switchTo().alert().sendKeys(text);
-        } catch (NoAlertPresentException ignored) {}
+        } catch (NoAlertPresentException ignored) {
+        }
     }
 
     /* =========================

@@ -78,9 +78,8 @@ public class AllProductsPage extends BasePage {
     }
 
     public void addFirstProductToCart() {
-        WebElement firstCard = waitUntilAllVisible(productCards).getFirst();
-        hover(firstCard);
-        WebElement addButton = firstCard.findElement(childAddToCartButton);
+        hover(productCards);
+        WebElement addButton = waitUntilVisible(productCards).findElement(childAddToCartButton);
         click(addButton);
     }
 
