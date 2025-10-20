@@ -41,7 +41,7 @@ public class CartPage extends BasePage {
         click(subscribeButton);
     }
 
-    public int getProductCount() {
+    public int getProductsCount() {
         return waitUntilAllVisible(cartRows).size();
     }
 

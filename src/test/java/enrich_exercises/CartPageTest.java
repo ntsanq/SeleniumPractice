@@ -1,9 +1,12 @@
 package enrich_exercises;
 
 import enrich_exercises.page_objects.*;
+import enrich_exercises.utils.ApiHelper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -62,7 +65,7 @@ public class CartPageTest extends BaseTest {
         logStep("8. Click 'View Cart' button", allProductsPage::clickViewCartLink);
 
         logStep("9. Verify both products are added to Cart", () -> {
-            assertEquals(2, cartPage.getProductCount());
+            assertEquals(2, cartPage.getProductsCount());
             assertTrue(cartPage.verifyProductDetails(0));
             assertTrue(cartPage.verifyProductDetails(1));
         });
@@ -138,6 +141,53 @@ public class CartPageTest extends BaseTest {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
+        });
+    }
+
+    @Test
+    @DisplayName("Test Case 20: Search Products and Verify Cart After Login")
+    public void testCartAfterAddingThenLogging() {
+        logStep("1. Launch browser", () -> {
+        });
+
+        logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
+
+        HomePage homePage = new HomePage(driver);
+        CartPage cartPage = new CartPage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+        AllProductsPage allProductsPage = new AllProductsPage(driver);
+        String search = "blue";
+
+        logStep("3. Click on 'Products' button", homePage::clickAllProductsLink);
+        logStep("4. Verify user is navigated to ALL PRODUCTS page successfully", () -> assertEquals(AllProductsPage.TITLE, driver.getTitle()));
+        logStep("5. Enter product name in search input and click search button", () -> {
+            allProductsPage.searchForProduct(search);
+        });
+        logStep("6. Verify 'SEARCHED PRODUCTS' is visible", () -> assertTrue(allProductsPage.isSearchedProductLabelDisplayed(), "'SEARCHED PRODUCTS' label not visible!"));
+        logStep("7. Verify all the products related to search are visible", () -> {
+            assertTrue(Objects.requireNonNull(driver.getCurrentUrl()).contains("search=" + search), "Search URL parameter not found!");
+            assertTrue(allProductsPage.areResultsMatching(search), "Some results did not match the keyword!");
+        });
+        logStep("8. Add those products to cart", () -> {
+            allProductsPage.addFirstProductToCart();
+            allProductsPage.addSecondProductToCart();
+        });
+
+        logStep("9. Click 'Cart' button and verify that products are visible in cart", () -> {
+            homePage.clickCartPageLink();
+            assertTrue(cartPage.getProductsCount() > 0);
+        });
+
+        var account = ApiHelper.generateTestUserAccount();
+        logStep("10. Click 'Signup / Login' button and submit login details", () -> {
+            homePage.clickLoginButton();
+            loginPage.fillNameAndEmailOnLogin(account.get("email"), account.get("password"));
+            loginPage.clickLoginSubmitButton();
+        });
+
+        logStep("11. Again, go to Cart page", homePage::clickCartPageLink);
+        logStep("12. Verify that those products are visible in cart after login as well",() -> {
+            assertTrue(cartPage.getProductsCount() > 0); // Todo: in here should be something to check the added products
         });
     }
 }
