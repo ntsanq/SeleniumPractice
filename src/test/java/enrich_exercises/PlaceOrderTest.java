@@ -3,16 +3,19 @@ package enrich_exercises;
 import enrich_exercises.models.PaymentData;
 import enrich_exercises.models.UserRegisterData;
 import enrich_exercises.page_objects.*;
+import enrich_exercises.utils.ApiHelper;
 import enrich_exercises.utils.TestDataLoader;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PlaceOrderTest extends BaseTest {
+
+    List<PaymentData> paymentsData = TestDataLoader.loadPaymentData("paymentData.json");
+    PaymentData validPaymentInfo = paymentsData.getFirst();
 
     @Test
     @DisplayName("Test Case 14: Place Order: Register while Checkout")
@@ -183,12 +186,10 @@ public class PlaceOrderTest extends BaseTest {
         logStep("13. Enter description in comment text area and click 'Place Order'", () -> {
             assertTrue(checkoutPage.isHeadingDisplayed("Address Details"));
             assertTrue(checkoutPage.isHeadingDisplayed("Review Your Order"));
-            checkoutPage.typeOnCommentTextArea("comment");
+            checkoutPage.typeOnCommentTextArea("example comment");
             checkoutPage.clickPlaceOrderLink();
         });
 
-        List<PaymentData> paymentsData = TestDataLoader.loadPaymentData("paymentData.json");
-        PaymentData validPaymentInfo = paymentsData.getFirst();
 
         logStep("14. Enter payment details: Name on Card, Card Number, CVC, Expiration date", () -> paymentPage.fillPaymentInformation(validPaymentInfo));
 
@@ -200,5 +201,60 @@ public class PlaceOrderTest extends BaseTest {
         logStep("17. Click 'Delete Account' button", homePage::clickDeleteButton); // Todo: split nav bar inside HomePage to another file, like component structure
 
         logStep("18. Verify 'ACCOUNT DELETED!' and click 'Continue' button", () -> assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted."));
+    }
+
+
+    @Test
+    @DisplayName("Test Case 16: Place Order: Login before Checkout")
+    public void testLoginBeforeCheckingOut() {
+
+        var account = ApiHelper.generateTestUserAccount();
+
+        // Todo: create an register util, can be overwrite the file, but not really necessary
+        logStep("1. Launch browser", () -> { // Todo: these lines for first check the homepage need to create to be a util or something
+        });
+
+        logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
+
+        HomePage homePage = new HomePage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+        AllProductsPage allProductsPage = new AllProductsPage(driver);
+        CartPage cartPage = new CartPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        PaymentPage paymentPage = new PaymentPage(driver);
+        DeleteAccountPage deleteAccountPage = new DeleteAccountPage(driver);
+
+        logStep("3. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle(), "Failed to verify homepage title"));
+
+        logStep("4. Click 'Signup / Login' button", homePage::clickLoginButton);
+
+        logStep("5. Fill email, password and click 'Login' button", () -> {
+            loginPage.fillNameAndEmailOnLogin(account.get("email"), account.get("password"));
+            loginPage.clickLoginSubmitButton();
+        });
+
+        logStep("6. Verify 'Logged in as username' at top", () -> {
+            assertTrue(homePage.isLoggedIn());
+        });
+
+        logStep("7. Add products to cart", allProductsPage::addFirstProductToCart);
+        logStep("8. Click 'Cart' button", homePage::clickCartPageLink);
+        logStep("9. Verify that cart page is displayed", () -> assertEquals(CartPage.TITLE, driver.getTitle()));
+        logStep("10. Click Proceed To Checkout", cartPage::clickProceedToCheckoutLink);
+        logStep("11. Verify Address Details and Review Your Order", () -> {
+            checkoutPage.isHeadingDisplayed("Address Details");
+            checkoutPage.isHeadingDisplayed("Review Your Order");
+        });
+        logStep("12. Enter description in comment text area and click 'Place Order'", () -> {
+            checkoutPage.typeOnCommentTextArea("example comment");
+            checkoutPage.clickPlaceOrderLink();
+        });
+        logStep("13. Enter payment details: Name on Card, Card Number, CVC, Expiration date", () -> {
+            paymentPage.fillPaymentInformation(validPaymentInfo);
+        });
+
+        logStep("14. Click 'Pay and Confirm Order' button", paymentPage::submitPaymentInformation);
+        logStep("16. Click 'Delete Account' button", homePage::clickDeleteButton);
+        logStep("17. Verify 'ACCOUNT DELETED!' and click 'Continue' button", () -> assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted."));
     }
 }

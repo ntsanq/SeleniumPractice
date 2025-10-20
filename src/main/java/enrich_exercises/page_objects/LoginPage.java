@@ -56,9 +56,9 @@ public class LoginPage extends BasePage {
     }
 
 
-    public void fillNameAndEmailOnLogin(String name, String email) {
-        type(getFormInput(LOGIN_FORM, "email"), name);
-        type(getFormInput(LOGIN_FORM, "password"), email);
+    public void fillNameAndEmailOnLogin(String email, String password) {
+        type(getFormInput(LOGIN_FORM, "email"), email);
+        type(getFormInput(LOGIN_FORM, "password"), password);
     }
     public void clickLoginSubmitButton() {
         click(getFormButton(LOGIN_FORM));
