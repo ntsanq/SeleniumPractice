@@ -29,4 +29,26 @@ public class LeftSideBarTest extends BaseTest {
             allProductsPage.isH2HeadingDisplayed("Women - Dress Products");
         });
     }
+
+    @Test
+    @DisplayName("Test Case 19: View & Cart Brand Products")
+    public void testViewBrandsOnLeftSideBar() {
+        logStep("1. Launch browser", () -> {});
+
+        logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
+
+        HomePage homePage = new HomePage(driver);
+        AllProductsPage allProductsPage = new AllProductsPage(driver);
+
+        logStep("3. Click on 'Products' button", homePage::clickAllProductsLink);
+        logStep("4. Verify that Brands are visible on left side bar", () -> {
+            assertTrue(homePage.getSidebar().isSideBarHeadingDisplayed("Brands"));
+        });
+        logStep("5. Click on any brand name", () -> {
+            homePage.getSidebar().clickOnBrandItem("Polo");
+        });
+        logStep("6. Verify that user is navigated to brand page and brand products are displayed", () -> {
+            allProductsPage.isH2HeadingDisplayed("Brand - Polo Products");
+        });
+    }
 }
