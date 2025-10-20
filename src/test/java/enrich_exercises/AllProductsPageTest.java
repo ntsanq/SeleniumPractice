@@ -26,7 +26,7 @@ public class AllProductsPageTest extends BaseTest {
 
         logStep("3. Click on 'Products' button", homePage::clickAllProductsLink);
 
-        logStep("4. Verify user is navigated to ALL PRODUCTS page successfully", () -> assertTrue(allProductsPage.isAllProductsLabelDisplayed(), "Can not see AllProductsLabel be displayed"));
+        logStep("4. Verify user is navigated to ALL PRODUCTS page successfully", () -> assertTrue(allProductsPage.isH2HeadingDisplayed("All Products"), "Can not see AllProductsLabel be displayed"));
 
         logStep("5. Verify the products list is visible", () -> assertTrue(allProductsPage.isThereAnyProduct(), "There is no product in the All products page"));
 

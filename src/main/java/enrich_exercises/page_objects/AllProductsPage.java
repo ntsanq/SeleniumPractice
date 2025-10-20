@@ -9,7 +9,7 @@ import java.util.List;
 public class AllProductsPage extends BasePage {
     public static final String TITLE = "Automation Exercise - All Products";
 
-    private final By allProductLabel = By.xpath("//h2[contains(text(), 'All Products')]");
+    private static final String HEADING_XPATH ="//h2[contains(text(), '%s')]";
     private final By singleProductCard = By.xpath("//div[@class='single-products']");
     private final By viewProductLinks = By.xpath("//a[contains(text(), 'View Product')]");
     private final By productCards = By.xpath("//div[@class='single-products']");
@@ -23,12 +23,18 @@ public class AllProductsPage extends BasePage {
     private final By childContinueShoppingButton = By.xpath(".//button[contains(text(), 'Continue Shopping')]");
     private final By childViewCartLink = By.xpath("//a[contains(., 'View Cart')]");
 
+    private final LeftSideBar sidebar;
     public AllProductsPage(WebDriver driver) {
         super(driver);
+        this.sidebar = new LeftSideBar(driver);
     }
 
-    public boolean isAllProductsLabelDisplayed() {
-        return isDisplayed(allProductLabel);
+    public LeftSideBar getSidebar() {
+        return sidebar;
+    }
+
+    public boolean isH2HeadingDisplayed(String heading) {
+        return isDisplayed(By.xpath(String.format(HEADING_XPATH, heading)));
     }
 
     public List<WebElement> getProducts() {

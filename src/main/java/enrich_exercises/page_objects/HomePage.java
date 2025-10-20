@@ -25,8 +25,15 @@ public class HomePage extends BasePage {
     private final By footerEmailInput = By.id("susbscribe_email");
     private final By subscribeButton = By.id("subscribe");
 
+    private final LeftSideBar sidebar;
+
     public HomePage (WebDriver driver) {
         super(driver);
+        this.sidebar = new LeftSideBar(driver);
+    }
+
+    public LeftSideBar getSidebar() {
+        return sidebar;
     }
 
     public void clickLoginButton() {
