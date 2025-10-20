@@ -3,16 +3,11 @@ package enrich_exercises;
 import enrich_exercises.page_objects.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.openqa.selenium.By;
 
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CartPageTest extends BaseTest {
-
-    private static final Logger log = LoggerFactory.getLogger(CartPageTest.class);
 
     @Test
     @DisplayName("Test Case 11: Verify Subscription in Cart page")
@@ -42,7 +37,7 @@ public class CartPageTest extends BaseTest {
     }
 
 
-    //@Test
+    @Test
     @DisplayName("Test Case 12: Add Products in Cart")
     public void testAddProductInCart() {
         logStep("1. Launch browser", () -> {
@@ -109,6 +104,40 @@ public class CartPageTest extends BaseTest {
                     "Expected product ID not found in cart: " + productId);
             assertEquals(expectedQuantity, cartPage.getProductQuantity(productId),
                     "Incorrect quantity in cart for product ID: " + productId);
+        });
+    }
+
+    @Test
+    @DisplayName("Test Case 17: Remove Products From Cart")
+    public void testRemoveProductsFromCart() {
+        logStep("1. Launch browser", () -> {
+        });
+
+        logStep("2. Navigate to url", () -> driver.get(HomePage.URL));
+
+        HomePage homePage = new HomePage(driver);
+        CartPage cartPage = new CartPage(driver);
+        AllProductsPage allProductsPage = new AllProductsPage(driver);
+
+        logStep("3. Verify that home page is visible successfully", () -> assertEquals(HomePage.TITLE, driver.getTitle()));
+
+        logStep("4. Add products to cart", allProductsPage::addFirstProductToCart);
+
+        logStep("5. Click 'Cart' button", homePage::clickCartPageLink);
+
+        logStep("6. Verify that cart page is displayed", () -> assertEquals(CartPage.TITLE, driver.getTitle()));
+
+        logStep("7. Click 'X' button corresponding to particular product", () -> {
+            cartPage.clickRemovingTheProductById("product-1");
+        });
+
+        logStep("8. Verify that product is removed from the cart", () -> {
+            try {
+                Thread.sleep(500);
+                assertTrue(driver.findElements(By.id("product-1")).isEmpty());
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 }

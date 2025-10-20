@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 
 public class CartPage extends BasePage {
     public static final String TITLE = "Automation Exercise - Checkout";
+    private static final String REMOVE_BUTTON_XPATH ="//tr[@id='%s']//a[@class='cart_quantity_delete']";
 
     private final By cartRows = By.xpath("//tr[contains(@id,'product')]");
     private final By productName = By.xpath(".//a[contains(@href, '/product_details/')]");
@@ -18,7 +19,7 @@ public class CartPage extends BasePage {
     private final By footerEmailInput = By.id("susbscribe_email");
     private final By subscribeButton = By.id("subscribe");
 
-    private final By proceedCheckoutLink = By.xpath("//a[contains(@class, 'check_out')]");;
+    private final By proceedCheckoutLink = By.xpath("//a[contains(@class, 'check_out')]");
 
     public CartPage(WebDriver driver) {
         super(driver);
@@ -65,6 +66,11 @@ public class CartPage extends BasePage {
 
     public void clickProceedToCheckoutLink() {
         click(proceedCheckoutLink);
+    }
+
+    public void clickRemovingTheProductById(String id) {
+        WebElement removeButton = waitUntilClickable(By.xpath(String.format(REMOVE_BUTTON_XPATH, id)));
+        click(removeButton);
     }
 
 }
