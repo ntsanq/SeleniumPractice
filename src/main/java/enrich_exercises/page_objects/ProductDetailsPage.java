@@ -1,7 +1,9 @@
 package enrich_exercises.page_objects;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 public class ProductDetailsPage extends BasePage {
     public static final String TITLE = "Automation Exercise - Product Details";
@@ -15,6 +17,13 @@ public class ProductDetailsPage extends BasePage {
     private final By brand = By.xpath("//p[b[normalize-space(text())='Brand:']]");
     private final By addToCartButton = By.xpath("//button[contains(., 'Add to cart')]");
     private final By hiddenProductId = By.id("product_id");
+
+    // review form
+    private final By reviewFormName = By.xpath("//form[@id='review-form']//input[@id='name']");
+    private final By reviewFormEmail = By.xpath("//form[@id='review-form']//input[@id='email']");
+    private final By reviewFormTextArea = By.xpath("//form[@id='review-form']//textarea[@id='review']");
+    private final By reviewSubmitButton = By.id("button-review");
+    private final By reviewFormMessage = By.xpath("//form[@id='review-form']//div[contains(@class,'alert')]");
 
     public ProductDetailsPage(WebDriver driver) {
         super(driver);
@@ -59,6 +68,26 @@ public class ProductDetailsPage extends BasePage {
 
     public void clickAddToCart() {
         click(addToCartButton);
+    }
+
+    public void fillReviewForm(String name, String email, String reviewDescription) {
+        type(reviewFormName, name);
+        type(reviewFormEmail, email);
+        type(reviewFormTextArea, reviewDescription);
+    }
+
+    public void clickSubmitReviewForm() {
+        click(reviewSubmitButton);
+    }
+
+    public boolean isReviewSuccessMessageDisplayed(String expect) {
+        try {
+            WebElement message = waitUntilVisible(reviewFormMessage);
+            String text = message.getText().trim();
+            return text.contains(expect);
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
 }

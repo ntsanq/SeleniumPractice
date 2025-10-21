@@ -37,6 +37,10 @@ public class BasePage {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
+    protected WebElement waitUtilPresence(By locator) {
+        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+    }
+
     /* =========================
        CLICK METHODS
        ========================= */
