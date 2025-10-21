@@ -3,6 +3,7 @@ package enrich_exercises.page_objects;
 import enrich_exercises.models.PaymentData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import java.nio.file.Path;
 
 
 public class PaymentPage extends BasePage {
@@ -16,8 +17,9 @@ public class PaymentPage extends BasePage {
     private final By expiryMonthInput = By.name("expiry_month");
     private final By expiryYearInput = By.name("expiry_year");
     private final By submitButton = By.id("submit");
-    private final By successMessage =By.xpath("//div[@id='success_message']//div[contains(@class, 'alert')]");
-
+    private final By successMessage = By.xpath("//div[@id='success_message']//div[contains(@class, 'alert')]");
+    private final By downloadInvoiceButton = By.xpath("//a[contains(@class, 'btn btn-default check_out')]");
+    private final By continueButton = By.xpath("//a[@data-qa='continue-button']");
 
     public PaymentPage(WebDriver driver) {
         super(driver);
@@ -42,6 +44,17 @@ public class PaymentPage extends BasePage {
 
     public String getSuccessMessageText() {
         return waitUntilVisible(successMessage).getText().trim();
+    }
+
+    public void clickContinue() {
+        click(continueButton);
+    }
+
+    public Path downloadInvoice() {
+        click(downloadInvoiceButton);
+        Path downloadPath = Path.of(System.getProperty("user.home"), "Downloads", "invoice.txt");
+        waitUntilFileExists(downloadPath, 10);
+        return downloadPath;
     }
 
 }

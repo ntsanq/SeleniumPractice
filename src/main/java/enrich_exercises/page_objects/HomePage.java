@@ -25,6 +25,10 @@ public class HomePage extends BasePage {
     private final By footerEmailInput = By.id("susbscribe_email");
     private final By subscribeButton = By.id("subscribe");
 
+    private final By recommendedSection = By.xpath("//h2[text()='recommended items' or text()='RECOMMENDED ITEMS']");
+    private final By firstRecommendedAddToCartButton = By.xpath("(//div[@id='recommended-item-carousel']//a[contains(text(),'Add to cart')])[1]");
+    private final By viewCartButtonInPopup = By.xpath("//u[contains(text(),'View Cart')]");
+
     private final LeftSideBar sidebar;
 
     public HomePage (WebDriver driver) {
@@ -86,5 +90,21 @@ public class HomePage extends BasePage {
 
     public void clickOnAnyViewProductLink() {
         click(viewProductLink);
+    }
+
+    public void scrollToRecommendedSection() {
+        scrollIntoView(waitUntilVisible(recommendedSection));
+    }
+
+    public boolean isRecommendedSectionDisplayed() {
+        return waitUntilVisible(recommendedSection).isDisplayed();
+    }
+
+    public void clickAddToCartOnFirstRecommendedProduct() {
+        click(firstRecommendedAddToCartButton);
+    }
+
+    public void clickViewCartLinkFromPopup() {
+        click(viewCartButtonInPopup);
     }
 }

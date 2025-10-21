@@ -39,7 +39,7 @@ public class BaseTest {
                 .map(Method::getName)
                 .orElse("UnknownMethod");
 
-        logger.info("===== Completed Test: {}.{} =====\n", className, methodName);
+        logger.info("===== Completed Test: {}.{} =====", className, methodName);
     }
 
     protected void logStep(String stepDescription, Runnable action) {

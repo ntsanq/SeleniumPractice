@@ -22,8 +22,6 @@ public class ApiHelper {
 
         Map<String, String> formData = getStringStringMap(randomEmail);
 
-        logger.info("📩 Creating user via API: {}", randomEmail);
-
         Response response = given()
                 .multiPart("name", formData.get("name"))
                 .multiPart("email", formData.get("email"))

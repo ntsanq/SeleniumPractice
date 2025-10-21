@@ -7,6 +7,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 
@@ -41,6 +43,19 @@ public class BasePage {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
+    protected void waitUntilFileExists(Path filePath, int timeoutSeconds) {
+        long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
+        while (System.currentTimeMillis() < endTime) {
+            if (Files.exists(filePath) && Files.isReadable(filePath)) {
+                return;
+            }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException ignored) {}
+        }
+        throw new RuntimeException("❌ File not found after waiting " + timeoutSeconds + "s: " + filePath);
+    }
+
     /* =========================
        CLICK METHODS
        ========================= */
@@ -54,7 +69,6 @@ public class BasePage {
             scrollIntoView(element);
             wait.until(ExpectedConditions.elementToBeClickable(element)).click();
         } catch (ElementClickInterceptedException | TimeoutException e) {
-            logger.warn("⚠️ Click issue — using JS click: {}", e.getMessage());
             jsClick(element);
         } catch (Exception e) {
             logger.error("❌ Click failed: {}", e.getMessage());

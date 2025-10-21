@@ -20,6 +20,7 @@ public class CartPage extends BasePage {
     private final By subscribeButton = By.id("subscribe");
 
     private final By proceedCheckoutLink = By.xpath("//a[contains(@class, 'check_out')]");
+    private final By cartProductRows = By.cssSelector(".cart_info .cart_product");
 
     public CartPage(WebDriver driver) {
         super(driver);
@@ -71,6 +72,10 @@ public class CartPage extends BasePage {
     public void clickRemovingTheProductById(String id) {
         WebElement removeButton = waitUntilClickable(By.xpath(String.format(REMOVE_BUTTON_XPATH, id)));
         click(removeButton);
+    }
+
+    public boolean isAnyProductDisplayed() {
+        return !driver.findElements(cartProductRows).isEmpty();
     }
 
 }

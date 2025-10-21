@@ -1,17 +1,14 @@
 package enrich_exercises;
 
-import enrich_exercises.models.UserLoginData;
 import enrich_exercises.page_objects.DeleteAccountPage;
 import enrich_exercises.page_objects.HomePage;
 import enrich_exercises.page_objects.LoginPage;
-import enrich_exercises.utils.TestDataLoader;
+import enrich_exercises.utils.ApiHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,10 +19,9 @@ public class UserLoginTest extends BaseTest {
     @Test
     @DisplayName("Test Case 2: Login User with correct email and password")
     public void testLoginWithCorrectInfo() {
-        List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
-        UserLoginData user1 = users.getFirst();
-        String email = user1.email;
-        String password = user1.password;
+        var account = ApiHelper.generateTestUserAccount();
+        String email = account.get("email");
+        String password = account.get("password");
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
@@ -82,10 +78,9 @@ public class UserLoginTest extends BaseTest {
     @Order(0)
     @DisplayName("Test Case 4: Logout User")
     public void testLogoutAfterSuccessLogging() {
-        List<UserLoginData> users = TestDataLoader.loadUserLoginData("userLoginData.json");
-        UserLoginData user = users.get(1);
-        String email = user.email;
-        String password = user.password;
+        var account = ApiHelper.generateTestUserAccount();
+        String email = account.get("email");
+        String password = account.get("password");
 
         HomePage homePage = new HomePage(driver);
         LoginPage loginPage = new LoginPage(driver);
