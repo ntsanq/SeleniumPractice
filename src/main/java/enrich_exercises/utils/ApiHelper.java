@@ -2,8 +2,6 @@ package enrich_exercises.utils;
 
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,7 +9,6 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 
 public class ApiHelper {
-    private static final Logger logger = LogManager.getLogger();
 
     static {
         RestAssured.baseURI = "https://automationexercise.com/api"; // example
@@ -36,7 +33,6 @@ public class ApiHelper {
                 .multiPart("mobile_number", formData.get("mobile_number"))
                 .when()
                 .post("/createAccount");
-
 
         if (response.getStatusCode() != 200) {
             throw new RuntimeException("❌ Failed to create user: " + response.getStatusLine());

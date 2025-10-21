@@ -82,15 +82,15 @@ public class UserRegisterTest extends BaseTest {
 
         logStep("16. Verify that 'Logged in as username' is visible", () -> assertTrue(homePage.isLoggedIn(), "Failed: User not logged in."));
 
-//        logStep("17. Click 'Delete Account' button", homePage::clickDeleteButton);
-//
-//        logStep("18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button", () -> {
-//            assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
-//            deleteAccountPage.clickContinueButton();
-//        });
+        logStep("17. Click 'Delete Account' button", homePage::clickDeleteButton);
+
+        logStep("18. Verify that 'ACCOUNT DELETED!' is visible and click 'Continue' button", () -> {
+            assertTrue(deleteAccountPage.isSuccessMessageDisplayed(), "Failed: Account not deleted.");
+            deleteAccountPage.clickContinueButton();
+        });
     }
 
-//    @Test
+    @Test
     @DisplayName("Test Case 5: Register User with existing email")
     public void testRegisterUserWithExistingEmail() {
         logStep("1. Launch browser", () -> {});

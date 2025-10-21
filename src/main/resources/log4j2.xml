@@ -3,7 +3,7 @@
     <Appenders>
         <!-- Console appender -->
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{HH:mm:ss} %-5level [%logger{36}] - %msg%n"/>
+            <PatternLayout pattern="%d{HH:mm:ss} %highlight{%-5level}{FATAL=bg_red, ERROR=red, WARN=yellow, INFO=green} [%logger{1}] - %msg%n" />
         </Console>
 
         <!-- File appender -->
