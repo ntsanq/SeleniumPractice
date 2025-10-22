@@ -1,6 +1,6 @@
 package enrich_exercises;
 
-import enrich_exercises.page_objects.HomePage;
+import io.qameta.allure.Allure;
 import org.apache.logging.log4j.LogManager;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.OutputType;
@@ -10,7 +10,6 @@ import org.apache.logging.log4j.Logger;
 import setup.DriverFactory;
 
 import java.io.File;
-import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -34,9 +33,6 @@ public class BaseTest {
     void logTestStart(TestInfo testInfo) {
         driver.manage().deleteAllCookies();
         logger.info("🧪 Starting Test: {}.{}", testInfo.getTestClass().get().getSimpleName(), testInfo.getDisplayName());
-        logger.info("Environment: {}", System.getProperty("env", "QA"));
-        logger.info("Browser: {}", System.getProperty("browser", "Chrome"));
-        logger.info("Base URL: {}", HomePage.URL);
     }
 
     @AfterEach
@@ -48,13 +44,13 @@ public class BaseTest {
         try {
             action.run();
             long duration = System.currentTimeMillis() - start;
+            Allure.step(stepDescription);
             logger.info("✅ Step: {} ({}s)", stepDescription, String.format("%.2f", duration / 1000.0));
         } catch (Exception e) {
             long duration = System.currentTimeMillis() - start;
             logger.error("❌ Step FAILED: {} ({}s)", stepDescription, String.format("%.2f", duration / 1000.0));
             captureScreenshot(stepDescription);
-            logger.error("Cause: {}", e.getMessage(), e);
-            throw e; // rethrow so the test fails
+            throw e;
         }
     }
 

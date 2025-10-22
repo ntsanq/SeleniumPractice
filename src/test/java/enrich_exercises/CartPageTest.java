@@ -183,6 +183,7 @@ public class CartPageTest extends BaseTest {
             homePage.clickLoginButton();
             loginPage.fillNameAndEmailOnLogin(account.get("email"), account.get("password"));
             loginPage.clickLoginSubmitButton();
+            homePage.isLoggedIn();
         });
 
         logStep("11. Again, go to Cart page", homePage::clickCartPageLink);

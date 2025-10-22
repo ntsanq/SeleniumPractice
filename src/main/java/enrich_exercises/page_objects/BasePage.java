@@ -121,7 +121,6 @@ public class BasePage {
                     .pause(Duration.ofMillis(200))
                     .perform();
         } catch (Exception e) {
-            logger.warn("⚠️ Fallback scrollIntoView with JS: {}", e.getMessage());
             ((JavascriptExecutor) driver)
                     .executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
         }

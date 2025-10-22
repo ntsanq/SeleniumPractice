@@ -4,8 +4,6 @@ import enrich_exercises.models.ContactUsData;
 import enrich_exercises.page_objects.ContactUsPage;
 import enrich_exercises.page_objects.HomePage;
 import enrich_exercises.utils.TestDataLoader;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ContactUsTest extends BaseTest {
-    private static final Logger logger = LogManager.getLogger();
 
     @Test
     @DisplayName("Test Case 6: Contact Us Form")

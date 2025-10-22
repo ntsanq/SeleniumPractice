@@ -23,7 +23,7 @@ public class CheckOutPageTest extends BaseTest {
         logStep("1. Launch browser", () -> {
         });
 
-        logStep("2. Navigate to url 'http://automationexercise.com'",
+        logStep("2. Navigate to url",
                 () -> driver.get(HomePage.URL));
 
         // Load user data
@@ -143,10 +143,13 @@ public class CheckOutPageTest extends BaseTest {
 
         logStep("4. Add products to cart", allProductsPage::addFirstProductToCart);
 
-        logStep("5. Click 'Cart' button", homePage::clickCartPageLink);
+        logStep("5. Click 'Cart' button", homePage::clickViewCartLinkFromPopup);
 
         logStep("6. Verify that cart page is displayed",
-                () -> assertEquals(CartPage.TITLE, driver.getTitle()));
+                () -> {
+                    assertEquals(CartPage.TITLE, driver.getTitle());
+                    assertTrue(cartPage.getProductsCount() > 0, "No product in the cart page");
+                });
 
         logStep("7. Click 'Proceed To Checkout'", cartPage::clickProceedToCheckoutLink);
 

@@ -1,14 +1,10 @@
 package enrich_exercises.page_objects;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
     public static final String TITLE = "Automation Exercise - Signup / Login";
-
-    private static final Logger logger = LogManager.getLogger();
 
     // Common XPath Templates
     private static final String FORM_LABEL_XPATH = "//div[@class='%s']//h2[contains(text(), '%s')]";
