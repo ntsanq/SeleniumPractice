@@ -70,8 +70,6 @@ public class UserLoginTest extends BaseTest {
         logStep("6. Click 'Login' button", loginPage::clickLoginSubmitButton);
 
         logStep("7. Verify error 'Your email or password is incorrect!' is visible", () -> assertTrue(loginPage.isLoginErrorDisplayed(), "Expected login error message not visible"));
-
-        logger.info("✅ Successfully verified login with incorrect info.");
     }
 
     @Test

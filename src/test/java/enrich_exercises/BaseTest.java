@@ -32,11 +32,13 @@ public class BaseTest {
     @BeforeEach
     void logTestStart(TestInfo testInfo) {
         driver.manage().deleteAllCookies();
+        logger.info("=".repeat(70));
         logger.info("🧪 Starting Test: {}.{}", testInfo.getTestClass().get().getSimpleName(), testInfo.getDisplayName());
     }
 
     @AfterEach
     void logTestEnd() {
+        logger.info("=".repeat(70));
     }
 
     protected void logStep(String stepDescription, Runnable action) {

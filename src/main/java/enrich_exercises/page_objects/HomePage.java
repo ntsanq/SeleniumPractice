@@ -1,7 +1,10 @@
 package enrich_exercises.page_objects;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class HomePage extends BasePage {
     public static final String TITLE = "Automation Exercise";
@@ -28,6 +31,12 @@ public class HomePage extends BasePage {
     private final By recommendedSection = By.xpath("//h2[text()='recommended items' or text()='RECOMMENDED ITEMS']");
     private final By firstRecommendedAddToCartButton = By.xpath("(//div[@id='recommended-item-carousel']//a[contains(text(),'Add to cart')])[1]");
     private final By viewCartButtonInPopup = By.xpath("//u[contains(text(),'View Cart')]");
+
+
+    private final By subscriptionSection = By.xpath("//h2[text()='Subscription']");
+    private final By scrollUpArrow = By.id("scrollUp");
+    private final By topBannerText = By.xpath("//*[contains(text(),'Full-Fledged practice website for Automation Engineers')]");
+
 
     private final LeftSideBar sidebar;
 
@@ -106,5 +115,36 @@ public class HomePage extends BasePage {
 
     public void clickViewCartLinkFromPopup() {
         click(viewCartButtonInPopup);
+    }
+
+    public void scrollToBottom() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+        waitUntilVisible(subscriptionSection);
+    }
+
+    public void scrollToTop() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0)");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(topBannerText));
+    }
+
+    public boolean isSubscriptionVisible() {
+        try {
+            return driver.findElement(subscriptionSection).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public void clickScrollUpArrow() {
+        wait.until(ExpectedConditions.elementToBeClickable(scrollUpArrow)).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(topBannerText));
+    }
+
+    public boolean isTopBannerVisible() {
+        try {
+            return driver.findElement(topBannerText).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 }
