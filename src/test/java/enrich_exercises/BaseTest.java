@@ -24,6 +24,11 @@ public class BaseTest {
         driver = DriverFactory.getDriver();
     }
 
+    @BeforeAll
+    public static void configureAllure() {
+        System.setProperty("allure.results.directory", "target/allure-results");
+    }
+
     @AfterAll
     public static void tearDown() {
         DriverFactory.quitDriver();

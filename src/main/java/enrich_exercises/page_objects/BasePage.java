@@ -43,6 +43,10 @@ public class BasePage {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
+    protected boolean waitToCheckIfElementRemoved(By locator) {
+        return wait.until(d -> d.findElements(locator).isEmpty());
+    }
+
     protected void waitUntilFileExists(Path filePath, int timeoutSeconds) {
         long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
         while (System.currentTimeMillis() < endTime) {

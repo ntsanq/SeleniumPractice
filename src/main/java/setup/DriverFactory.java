@@ -24,7 +24,7 @@ public class DriverFactory {
 //            --incognito — Launches Chrome in incognito mode.
 //            --disable-popup-blocking — Allows popups.
 //            --disable-infobars — Removes "Chrome is being controlled by automated test software" message.
-            options.addArguments("--no-sandbox");
+            options.addArguments("--headless");
             Map<String, Object> prefs = new HashMap<>();
             prefs.put("autofill.profile_enabled", false);
             options.setExperimentalOption("prefs", prefs);

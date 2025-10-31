@@ -4,7 +4,6 @@ import enrich_exercises.page_objects.*;
 import enrich_exercises.utils.ApiHelper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 
 import java.util.Objects;
 
@@ -135,12 +134,7 @@ public class CartPageTest extends BaseTest {
         });
 
         logStep("8. Verify that product is removed from the cart", () -> {
-            try {
-                Thread.sleep(500);
-                assertTrue(driver.findElements(By.id("product-1")).isEmpty());
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+            assertTrue(cartPage.isProductRemoved("product-1"));
         });
     }
 

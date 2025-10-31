@@ -74,6 +74,10 @@ public class CartPage extends BasePage {
         click(removeButton);
     }
 
+    public boolean isProductRemoved(String id) {
+        return waitToCheckIfElementRemoved(By.id(id));
+    }
+
     public boolean isAnyProductDisplayed() {
         return !driver.findElements(cartProductRows).isEmpty();
     }
